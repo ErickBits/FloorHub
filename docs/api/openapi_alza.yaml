@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: API REST de FloorHub
+  title: API REST de Alza
   description: |
-    Contrato de la API REST de FloorHub, la plataforma interna para el piso de operaciones de un BPO:
+    Contrato de la API REST de Alza, la plataforma interna para el piso de operaciones de un BPO:
     comunicados con confirmación de lectura auditable y cola de ayuda con un único responsable.
 
     - Todas las rutas, salvo `/api/auth/login`, `/health` y `/livez`, exigen `Authorization: Bearer <token>`.

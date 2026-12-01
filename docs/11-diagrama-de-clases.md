@@ -1,6 +1,6 @@
-# Diagrama de Clases — FloorHub
+# Diagrama de Clases — Alza
 
-FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases. Por eso hay dos diagramas:
+Alza está escrito en JavaScript con **módulos y funciones**, no con clases. Por eso hay dos diagramas:
 
 1. **Modelo de dominio:** las entidades del negocio, que corresponden a las tablas de PostgreSQL.
 2. **Arquitectura por capas:** los módulos del código, representados como clases con sus funciones públicas.
@@ -19,8 +19,9 @@ FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases
 | `AnnouncementRecipient` | Agente alcanzado y sus recordatorios | `announcement_recipients` |
 | `AnnouncementAck` | Prueba de lectura | `announcement_acks` |
 | `HelpRequest` | Solicitud con su ciclo de estados y sus tiempos | `help_requests` |
+| `HelpRequestReply` | Mensaje de la conversación entre el agente y el supervisor que tomó la solicitud | `help_request_replies` |
 
-**Composición:** los destinos y los destinatarios no existen sin su comunicado (rombo relleno). **Métodos derivados:** `waitSeconds()` y `resolutionSeconds()` se calculan en la consulta SQL (`SELECT_REQUEST`), no se guardan.
+**Composición:** los destinos y los destinatarios no existen sin su comunicado, ni los mensajes sin su solicitud (rombo relleno). **Métodos derivados:** `waitSeconds()` y `resolutionSeconds()` se calculan en la consulta SQL (`SELECT_REQUEST`), no se guardan.
 
 ## 2. Arquitectura por capas
 
@@ -30,7 +31,7 @@ FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases
 |---|---|---|
 | Presentación HTTP | `routes/*.js`, `middleware/*.js` | Servicios, `validation.js`, `errors.js` |
 | Tiempo real | `gateway/server.js` | `shared/scope.js`, `shared/realtime.js` |
-| Negocio | `services/announcements.js`, `services/helpRequests.js` | `Context` |
+| Negocio | `services/*.js`: `announcements`, `helpRequests`, `auth`, `campaigns`, `teams`, `users`, `directory`, `presence` y `common` | `Context` |
 | Trabajos | `worker/jobs.js` | `Context` |
 | Infraestructura compartida | `shared/context.js`, `db.js`, `cache.js`, `queues.js`, `realtime.js`, `scope.js`, `config.js` | PostgreSQL, Redis |
 
@@ -38,7 +39,7 @@ FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases
 
 | Función | Ruta o disparador | Tablas que lee | Tablas que escribe |
 |---|---|---|---|
-| `login` (en `routes/auth.js`) | `POST /api/auth/login` | `users` | — |
+| `login` (en `services/auth.js`) | `POST /api/auth/login` | `users` | — |
 | `getUserScope` | Toda petición autenticada | `users`, `team_supervisors`, `teams` | — |
 | `publishAnnouncement` | `POST /api/announcements` | `users`, `teams` | `announcements`, `announcement_targets`, `announcement_recipients` |
 | `listForAgent` | `GET /api/announcements` (agente) | `announcement_recipients`, `announcements`, `announcement_acks`, `users` | — |

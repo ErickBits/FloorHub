@@ -1,13 +1,13 @@
-# Modelo Entidad-Relación (DER) — FloorHub
+# Modelo Entidad-Relación (DER) — Alza
 
 ## 1. Resumen
 
 | Elemento | Cantidad |
 |---|---:|
-| Entidades conceptuales | 5: Campaña, Equipo, Usuario, Comunicado y Solicitud de ayuda |
-| Tablas físicas | 9 |
+| Entidades conceptuales | 6: Campaña, Equipo, Usuario, Comunicado, Solicitud de ayuda y Mensaje |
+| Tablas físicas | 10, en 3 módulos |
 | Tipos enumerados | 4 |
-| Llaves foráneas | 15 (todas con `ON DELETE RESTRICT`) |
+| Llaves foráneas | 17 (todas con `ON DELETE RESTRICT`) |
 | Restricciones `CHECK` de negocio | 4 |
 | Triggers | 3 |
 
@@ -19,26 +19,23 @@ Las 4 tablas restantes resuelven relaciones: `team_supervisors` (muchos a muchos
 
 ![Modelo entidad-relación en notación de Chen](diagramas/entidad-relacion.png)
 
-### 2.2. Diagrama de patas de gallo (tablas físicas)
+### 2.2. Modelo relacional por módulos
 
-![Diagrama entidad-relación de las tablas](diagramas/der.png)
+El modelo completo colorea cada tabla según su módulo: **seguridad y administración** (índigo), **comunicados** (violeta) y **cola de ayuda** (turquesa).
 
-Fuente: [`diagramas/fuentes/der.mmd`](diagramas/fuentes/der.mmd). Este mismo diagrama en Mermaid se dibuja directamente en GitHub:
+![Modelo relacional completo](diagramas/modelo-relacional.png)
 
-```mermaid
-erDiagram
-    campaigns ||--o{ teams : agrupa
-    teams ||--o{ users : "tiene agentes"
-    teams ||--o{ team_supervisors : "lo supervisan"
-    users ||--o{ team_supervisors : supervisa
-    users ||--o{ announcements : publica
-    announcements ||--|{ announcement_targets : "se dirige a"
-    announcements ||--|{ announcement_recipients : "se entrega a"
-    users ||--o{ announcement_recipients : recibe
-    announcement_recipients ||--o| announcement_acks : "se confirma con"
-    teams ||--o{ help_requests : atiende
-    users ||--o{ help_requests : "crea / toma"
-```
+| Módulo | Tablas | Diagrama |
+|---|---|---|
+| Seguridad y administración | `campaigns`, `teams`, `users`, `team_supervisors` | [MER de seguridad y administración](diagramas/mer-seguridad-administracion.png) |
+| Operación: comunicados | `announcements`, `announcement_targets`, `announcement_recipients`, `announcement_acks` | [MER de operación](diagramas/mer-operacion.png) |
+| Operación: cola de ayuda | `help_requests`, `help_request_replies` | [MER de operación](diagramas/mer-operacion.png) |
+
+![MER de seguridad y administración](diagramas/mer-seguridad-administracion.png)
+
+![MER de operación](diagramas/mer-operacion.png)
+
+Los cuatro diagramas anteriores los genera [`diagramas/fuentes/modelos.py`](diagramas/fuentes/modelos.py).
 
 ## 3. Relaciones
 
@@ -54,6 +51,8 @@ erDiagram
 | Equipo atiende Solicitudes | 1 : N | `help_requests.team_id` | La solicitud va a la cola del equipo |
 | Agente crea Solicitudes | 1 : N | `help_requests.agent_id` | Máximo una activa a la vez |
 | Supervisor toma Solicitudes | 1 : N (opcional) | `help_requests.claimed_by` | Nulo mientras está pendiente |
+| Solicitud contiene Mensajes | 1 : N | `help_request_replies.help_request_id` | Conversación mientras está «En atención» |
+| Usuario escribe Mensajes | 1 : N | `help_request_replies.author_id` | Solo el agente dueño o el supervisor que la tomó |
 
 ### 3.1. Relaciones condicionadas por el rol
 
@@ -65,6 +64,7 @@ PostgreSQL no puede exigir en una llave foránea que el usuario referenciado ten
 | Solo supervisores en `team_supervisors` | Verificación en `PUT /api/admin/teams/{id}/supervisors` |
 | Solo agentes activos en la audiencia | El `INSERT … SELECT` filtra `role = 'agent' AND is_active` |
 | Solo supervisores publican y toman | `requireRole('supervisor')` en la API |
+| Solo el agente dueño y quien la tomó escriben mensajes | Verificación en `POST /api/help-requests/{id}/replies` |
 
 ### 3.2. Relación polimórfica de destinos
 

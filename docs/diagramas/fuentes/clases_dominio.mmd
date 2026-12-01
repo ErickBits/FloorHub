@@ -63,6 +63,11 @@ classDiagram
         +waitSeconds() int
         +resolutionSeconds() int
     }
+    class HelpRequestReply {
+        +uuid id
+        +text body
+        +timestamptz createdAt
+    }
     class HelpStatus {
         <<enumeration>>
         pending
@@ -79,5 +84,7 @@ classDiagram
     User "1" --> "0..*" HelpRequest : crea
     User "0..1" --> "0..*" HelpRequest : toma
     Team "1" --> "0..*" HelpRequest : atiende
+    HelpRequest "1" *-- "0..*" HelpRequestReply : conversación
+    User "1" --> "0..*" HelpRequestReply : escribe
     User ..> UserRole
     HelpRequest ..> HelpStatus

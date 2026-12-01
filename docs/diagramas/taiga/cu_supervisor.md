@@ -16,6 +16,7 @@ Actor: **Supervisor**.
 | CU-10 | Gestionar cola de ayuda | — |
 | CU-11 | Tomar solicitud | «extend» de CU-10 |
 | CU-12 | Resolver solicitud | «extend» de CU-11 |
+| CU-20 | Conversar sobre la solicitud | «extend» de CU-11 |
 
 ## Diagrama
 

@@ -1,8 +1,8 @@
 # Diagrama relacional
 
-**Modelo lógico · PostgreSQL 17 · 9 tablas**
+**Modelo lógico · PostgreSQL 17 · 10 tablas en 3 módulos**
 
-Refleja `db/migrations/001_initial_schema.sql`.
+Refleja `db/migrations/001_initial_schema.sql` y `002_help_request_replies.sql`. El color de cada tabla indica su módulo: **seguridad y administración** (índigo), **comunicados** (violeta) y **cola de ayuda** (turquesa). Cada módulo tiene su propio diagrama: `mer-seguridad-administracion.md` y `mer-operacion.md`.
 
 Convenciones: **PK** = llave primaria · **FK** = llave foránea · **UQ** = valor único.
 
@@ -64,6 +64,16 @@ Convenciones: **PK** = llave primaria · **FK** = llave foránea · **UQ** = val
 | | claimed_at | timestamptz |
 | | resolved_at | timestamptz |
 
+### help_request_replies
+
+| Llave | Columna | Tipo |
+|---|---|---|
+| PK | id | uuid |
+| FK → help_requests.id | help_request_id | uuid |
+| FK → users.id | author_id | uuid |
+| | body | text |
+| | created_at | timestamptz |
+
 ### announcements
 
 | Llave | Columna | Tipo |
@@ -111,9 +121,10 @@ Convenciones: **PK** = llave primaria · **FK** = llave foránea · **UQ** = val
 - Solo los agentes tienen `team_id` (CHECK).
 - Un destino apunta a una sola cosa: campaña, equipo o usuario (CHECK `num_nonnulls = 1`).
 - Un agente tiene a lo sumo una solicitud activa.
+- Solo el agente dueño o el supervisor que tomó la solicitud escriben en la conversación, y solo mientras está «En atención» (regla de la API).
 - `announcement_acks` es de solo inserción (triggers).
 - Un comunicado publicado no se puede editar.
-- Borrados restringidos: los usuarios se desactivan.
+- Borrados restringidos: los registros se desactivan.
 
 ## Diagrama
 

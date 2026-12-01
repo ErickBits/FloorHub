@@ -12,6 +12,7 @@ classDiagram
         +POST /()
         +GET /()
         +POST /:id/claim()
+        +POST /:id/replies()
         +POST /:id/resolve()
     }
     class AnnouncementsService {
@@ -28,6 +29,7 @@ classDiagram
         +createRequest(ctx, user, input)
         +listRequests(ctx, user)
         +claimRequest(ctx, user, id)
+        +replyToRequest(ctx, user, id, input)
         +resolveRequest(ctx, user, id)
     }
     class Context {

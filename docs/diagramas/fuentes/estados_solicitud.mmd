@@ -2,10 +2,15 @@ stateDiagram-v2
     direction LR
     [*] --> pending : Agente levanta la mano<br/>(prioridad según el tipo)
     pending --> in_progress : Supervisor la toma<br/>(UPDATE atómico)
+    in_progress --> in_progress : Agente y supervisor<br/>intercambian mensajes
     in_progress --> resolved : El mismo supervisor la resuelve
     resolved --> [*]
     note right of pending
         Máximo una solicitud
         pending o in_progress
         por agente (índice único parcial)
+    end note
+    note right of in_progress
+        El chat solo está abierto aquí:
+        escriben el agente y quien la tomó
     end note

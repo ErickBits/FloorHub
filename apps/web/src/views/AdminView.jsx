@@ -6,11 +6,11 @@ import { ROLE_LABELS } from '../format.js';
 import { href, navigate, useHashRoute } from '../router.js';
 
 const PAGES = [
-  { id: 'usuarios', label: 'Listado de usuarios', section: 'Usuarios' },
+  { id: 'usuarios', label: 'Listado de usuarios', section: 'Usuarios', icon: 'users' },
   { id: 'usuarios/nuevo', label: 'Agregar usuario', section: 'Usuarios' },
-  { id: 'campanas', label: 'Listado de campañas', section: 'Campañas' },
+  { id: 'campanas', label: 'Listado de campañas', section: 'Campañas', icon: 'building' },
   { id: 'campanas/nueva', label: 'Agregar campaña', section: 'Campañas' },
-  { id: 'equipos', label: 'Listado de equipos', section: 'Equipos' },
+  { id: 'equipos', label: 'Listado de equipos', section: 'Equipos', icon: 'layers' },
   { id: 'equipos/nuevo', label: 'Agregar equipo', section: 'Equipos' },
 ];
 
@@ -46,6 +46,12 @@ function UserList({ users }) {
       <PageHeader
         title="Usuarios"
         description={`${users.length} usuarios registrados`}
+        stats={[
+          { label: 'Usuarios', value: users.length, icon: 'users' },
+          { label: 'Activos', value: users.filter((item) => item.is_active).length, icon: 'check', tone: 'success' },
+          { label: 'Agentes', value: users.filter((item) => item.role === 'agent').length, icon: 'hand', tone: 'info' },
+          { label: 'Supervisores', value: users.filter((item) => item.role === 'supervisor').length, icon: 'eye' },
+        ]}
         actions={<a className="button button-primary" href={href('usuarios/nuevo')}>Agregar usuario</a>}
       />
       <section className="card">
@@ -64,9 +70,14 @@ function UserList({ users }) {
             <tbody>
               {visible.map((user) => (
                 <tr key={user.id} className={user.is_active ? '' : 'row-inactive'}>
-                  <td>{user.full_name}</td>
+                  <td>
+                    <span className="person">
+                      <span className="avatar avatar-sm" aria-hidden="true">{user.full_name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('')}</span>
+                      {user.full_name}
+                    </span>
+                  </td>
                   <td className="muted">{user.email}</td>
-                  <td>{ROLE_LABELS[user.role]}</td>
+                  <td><span className={`role role-${user.role}`}>{ROLE_LABELS[user.role]}</span></td>
                   <td>{user.team_name ?? '—'}</td>
                   <td><StatusPill active={user.is_active} /></td>
                   <td className="cell-actions"><a className="button button-ghost" href={href(`usuarios/${user.id}`)}>Editar</a></td>
@@ -193,6 +204,11 @@ function CampaignList({ campaigns, teams }) {
       <PageHeader
         title="Campañas"
         description={`${campaigns.length} campañas`}
+        stats={[
+          { label: 'Campañas', value: campaigns.length, icon: 'building' },
+          { label: 'Activas', value: campaigns.filter((item) => item.is_active).length, icon: 'check', tone: 'success' },
+          { label: 'Equipos', value: teams.length, icon: 'layers', tone: 'info' },
+        ]}
         actions={<a className="button button-primary" href={href('campanas/nueva')}>Agregar campaña</a>}
       />
       <section className="card">
@@ -262,6 +278,11 @@ function TeamList({ teams, users }) {
       <PageHeader
         title="Equipos"
         description={`${teams.length} equipos`}
+        stats={[
+          { label: 'Equipos', value: teams.length, icon: 'layers' },
+          { label: 'Sin supervisor', value: teams.filter((team) => team.supervisors.length === 0).length, icon: 'bolt', tone: teams.some((team) => team.supervisors.length === 0) ? 'warning' : undefined },
+          { label: 'Agentes asignados', value: users.filter((item) => item.team_id).length, icon: 'users', tone: 'info' },
+        ]}
         actions={<a className="button button-primary" href={href('equipos/nuevo')}>Agregar equipo</a>}
       />
       <section className="card">
@@ -437,7 +458,7 @@ export function AdminView({ user, notify, onLogout }) {
   const find = (list) => list.find((item) => item.id === itemId);
 
   const renderPage = () => {
-    if (!loaded) return <p className="muted">Cargando…</p>;
+    if (!loaded) return <div className="card skeleton" aria-busy="true"><span className="sr-only">Cargando…</span></div>;
     if (section === 'campanas') {
       if (isNew) return <CampaignForm run={run} />;
       if (itemId) return find(campaigns) ? <CampaignForm key={itemId} campaign={find(campaigns)} run={run} /> : <NotFound what="la campaña" back="campanas" />;

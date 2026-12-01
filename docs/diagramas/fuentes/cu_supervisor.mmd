@@ -1,6 +1,6 @@
 flowchart LR
     SUP(["👤 Supervisor"])
-    subgraph FH["FloorHub · Supervisor"]
+    subgraph FH["Alza · Supervisor"]
         CU01(["CU-01 Iniciar sesión"])
         CU02(["CU-02 Cerrar sesión"])
         CU07(["CU-07 Publicar comunicado"])
@@ -9,7 +9,9 @@ flowchart LR
         CU10(["CU-10 Gestionar cola de ayuda"])
         CU11(["CU-11 Tomar solicitud"])
         CU12(["CU-12 Resolver solicitud"])
+        CU20(["CU-20 Conversar sobre la solicitud"])
     end
     SUP --- CU01 & CU02 & CU07 & CU08 & CU09 & CU10
     CU10 -.->|"«extend»"| CU11
     CU11 -.->|"«extend»"| CU12
+    CU11 -.->|"«extend»"| CU20

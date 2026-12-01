@@ -14,6 +14,7 @@ Actores: **Agente** y **Sistema (worker)**.
 | CU-04 | Confirmar lectura | Agente | «extend» de CU-03 |
 | CU-05 | Levantar la mano | Agente | — |
 | CU-06 | Seguir mis solicitudes | Agente | — |
+| CU-20 | Conversar sobre la solicitud | Agente | «extend» de CU-06 |
 | CU-13 | Enviar recordatorios | Sistema | — |
 | CU-14 | Generar resumen diario | Sistema | — |
 

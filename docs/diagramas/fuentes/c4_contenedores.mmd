@@ -1,6 +1,6 @@
 flowchart TB
     U["Navegador<br/><small>SPA React · sessionStorage</small>"]
-    subgraph FH["FloorHub"]
+    subgraph FH["Alza"]
         NGX["nginx<br/><small>Sirve la SPA y hace de proxy<br/>CSP y cabeceras de seguridad</small>"]
         API["api<br/><small>Node.js · Express · zod<br/>REST /api</small>"]
         GW["gateway<br/><small>Node.js · Socket.IO<br/>WebSocket /ws, salas y presencia</small>"]

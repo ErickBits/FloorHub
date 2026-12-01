@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import { matches, SearchBox, SearchSelect } from '../components/SearchSelect.jsx';
 import { ConnectionBadge, PageHeader, Shell } from '../components/Shell.jsx';
+import { Icon } from '../components/Icon.jsx';
 import { Elapsed } from '../components/Tick.jsx';
 import { formatDateTime, formatDuration, HELP_STATUS, HELP_TYPES } from '../format.js';
 import { HelpReplies, ReplyForm } from '../components/HelpReplies.jsx';
@@ -12,14 +13,16 @@ function HelpQueue({ requests, user, onClaim, onResolve, onReply }) {
   const open = requests.filter((request) => request.status !== 'resolved');
   const resolved = requests.filter((request) => request.status === 'resolved');
   return (
+    <div className="split split-wide">
     <section className="card">
-      {open.length === 0 && <p className="muted">No hay solicitudes abiertas.</p>}
+      <h2><Icon name="inbox" /> Solicitudes abiertas <span className="badge">{open.length}</span></h2>
+      {open.length === 0 && <p className="muted empty-state">No hay solicitudes abiertas. Todo en orden.</p>}
       <ul className="queue">
         {open.map((request) => (
           <li key={request.id} className={`queue-item queue-priority-${request.priority}`}>
             <div className="row-between">
               <strong>{request.agent_name}</strong>
-              <span className="badge">{HELP_STATUS[request.status]}</span>
+              <span className={`badge ${request.status === 'pending' ? 'badge-warning' : 'badge-info'}`}>{HELP_STATUS[request.status]}</span>
             </div>
             <div className="small muted">{HELP_TYPES[request.type]}</div>
             {request.status === 'in_progress' && request.claimed_by === user.id ? (
@@ -52,19 +55,20 @@ function HelpQueue({ requests, user, onClaim, onResolve, onReply }) {
           </li>
         ))}
       </ul>
-      {resolved.length > 0 && (
-        <>
-          <h3 className="section-title">Resueltas (24 h)</h3>
-          <ul className="plain-list small">
-            {resolved.map((request) => (
-              <li key={request.id}>
-                {request.agent_name} · espera {formatDuration(request.wait_seconds)} · atención {formatDuration(request.resolution_seconds)}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </section>
+    <aside className="card">
+      <h2><Icon name="check" /> Resueltas (24 h)</h2>
+      {resolved.length === 0 && <p className="muted small">Aún no se resuelven solicitudes hoy.</p>}
+      <ul className="history">
+        {resolved.map((request) => (
+          <li key={request.id}>
+            <strong className="small">{request.agent_name}</strong>
+            <span className="small muted">Espera {formatDuration(request.wait_seconds)} · atención {formatDuration(request.resolution_seconds)}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+    </div>
   );
 }
 
@@ -84,10 +88,15 @@ function Presence({ agents }) {
       {visible.length === 0 && <p className="muted">Ningún agente coincide.</p>}
       <ul className="presence">
         {visible.map((agent) => (
-          <li key={agent.id}>
-            <span className={`dot ${agent.online ? 'dot-on' : 'dot-off'}`} aria-hidden="true" />
-            {agent.full_name}
-            <span className="sr-only">{agent.online ? ' (conectado)' : ' (desconectado)'}</span>
+          <li key={agent.id} className={agent.online ? 'presence-on' : ''}>
+            <span className="avatar avatar-sm" aria-hidden="true">
+              {agent.full_name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('')}
+              <span className={`dot ${agent.online ? 'dot-on' : 'dot-off'}`} />
+            </span>
+            <span className="presence-name">
+              {agent.full_name}
+              <span className="small muted">{agent.online ? 'Conectado' : 'Desconectado'}</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -140,7 +149,9 @@ function Composer({ directory, onPublished, notify }) {
   }
 
   return (
-    <section className="card form-narrow">
+    <div className="split">
+    <section className="card">
+      <h2><Icon name="megaphone" /> Redactar</h2>
       <form className="stack" onSubmit={submit}>
         <label className="field">
           Título
@@ -176,9 +187,27 @@ function Composer({ directory, onPublished, notify }) {
             </label>
           )}
         </div>
-        <button type="submit" className="button button-primary" disabled={busy}>Publicar</button>
+        <div className="form-actions">
+          <button type="submit" className="button button-primary" disabled={busy}>Publicar comunicado</button>
+        </div>
       </form>
     </section>
+    <aside className="card preview">
+      <h2><Icon name="eye" /> Vista previa</h2>
+      <p className="muted small">Así lo verá el agente.</p>
+      <article className={`card announcement ${form.priority === 'critical' ? 'announcement-critical announcement-pending' : ''}`}>
+        <span className={`badge ${form.priority === 'critical' ? 'badge-critical' : 'badge-info'}`}>
+          {form.priority === 'critical' ? 'Crítico' : 'Informativo'}
+        </span>
+        <h3 className={form.title ? '' : 'placeholder'}>{form.title || 'Título del comunicado'}</h3>
+        <p className={`prewrap announcement-body ${form.body ? '' : 'placeholder'}`}>{form.body || 'El mensaje aparecerá aquí mientras escribes.'}</p>
+        <span className="button button-sm" aria-hidden="true"><Icon name="check" size={14} /> Leí y entendí</span>
+      </article>
+      {form.priority === 'critical' && (
+        <p className="notice notice-critical small">Se recordará cada {form.reminderIntervalMinutes || '—'} min a quien no lo confirme.</p>
+      )}
+    </aside>
+    </div>
   );
 }
 
@@ -234,7 +263,9 @@ function Announcements({ announcements, statuses, expandedId, onToggle }) {
                   {item.priority === 'critical' ? 'Crítico' : 'Info'}
                 </span>
                 <span className="announcement-title">{item.title}</span>
-                <span className="tabular"><strong>{percent}%</strong> · {acknowledged}/{total}</span>
+                <span className="mini-progress" aria-hidden="true"><span style={{ width: `${percent}%` }} /></span>
+                <span className="tabular small"><strong>{percent}%</strong> · {acknowledged}/{total}</span>
+                <span className="chevron" aria-hidden="true" />
               </button>
               {expandedId === item.id && status && <AnnouncementStatus status={status} />}
             </li>
@@ -346,10 +377,23 @@ export function SupervisorView({ user, notify, onLogout }) {
   const pendingCount = requests.filter((item) => item.status === 'pending').length;
   const onlineCount = agents.filter((agent) => agent.online).length;
   const pages = [
-    { id: 'cola', label: 'Cola de ayuda', section: 'Piso', badge: pendingCount, badgeTone: 'badge-warning' },
+    { id: 'cola', label: 'Cola de ayuda', section: 'Piso', icon: 'inbox', badge: pendingCount, badgeTone: 'badge-warning' },
     { id: 'presencia', label: 'Presencia', section: 'Piso', badge: `${onlineCount}/${agents.length}` },
-    { id: 'comunicados/nuevo', label: 'Nuevo comunicado', section: 'Comunicados' },
+    { id: 'comunicados/nuevo', label: 'Nuevo comunicado', section: 'Comunicados', icon: 'megaphone' },
     { id: 'comunicados', label: 'Comunicados publicados', section: 'Comunicados' },
+  ];
+  const inProgressCount = requests.filter((item) => item.status === 'in_progress').length;
+  const resolvedCount = requests.filter((item) => item.status === 'resolved').length;
+  const criticalCount = announcements.filter((item) => item.priority === 'critical').length;
+  const totals = announcements.reduce((sum, item) => ({
+    recipients: sum.recipients + Number(item.recipients_count ?? 0), acks: sum.acks + Number(item.acks_count ?? 0),
+  }), { recipients: 0, acks: 0 });
+  const ackRate = totals.recipients === 0 ? '—' : `${Math.round((totals.acks / totals.recipients) * 100)}%`;
+  const queueStats = [
+    { label: 'En espera', value: pendingCount, icon: 'clock', tone: pendingCount > 0 ? 'warning' : undefined },
+    { label: 'En atención', value: inProgressCount, icon: 'chat', tone: 'info' },
+    { label: 'Resueltas (24 h)', value: resolvedCount, icon: 'check', tone: 'success' },
+    { label: 'Agentes conectados', value: `${onlineCount}/${agents.length}`, icon: 'users' },
   ];
   const routeId = subPage ? `${pageId}/${subPage}` : pageId;
   const currentId = pages.some((page) => page.id === routeId) ? routeId : 'cola';
@@ -357,13 +401,21 @@ export function SupervisorView({ user, notify, onLogout }) {
   const content = {
     cola: (
       <>
-        <PageHeader title="Cola de ayuda" description={`${pendingCount} solicitud(es) en espera, ordenadas por prioridad.`} />
+        <PageHeader title="Cola de ayuda" description={`${pendingCount} solicitud(es) en espera, ordenadas por prioridad.`} stats={queueStats} />
         <HelpQueue requests={requests} user={user} onClaim={claim} onResolve={resolve} onReply={reply} />
       </>
     ),
     presencia: (
       <>
-        <PageHeader title="Presencia" description={`${onlineCount} de ${agents.length} agentes conectados.`} />
+        <PageHeader
+          title="Presencia"
+          description={`${onlineCount} de ${agents.length} agentes conectados.`}
+          stats={[
+            { label: 'Conectados', value: onlineCount, icon: 'users', tone: 'success' },
+            { label: 'Desconectados', value: agents.length - onlineCount, icon: 'clock' },
+            { label: 'Total de agentes', value: agents.length, icon: 'layers' },
+          ]}
+        />
         <Presence agents={agents} />
       </>
     ),
@@ -375,7 +427,15 @@ export function SupervisorView({ user, notify, onLogout }) {
     ),
     comunicados: (
       <>
-        <PageHeader title="Comunicados publicados" description="Abre un comunicado para ver quién lo confirmó." />
+        <PageHeader
+          title="Comunicados publicados"
+          description="Abre un comunicado para ver quién lo confirmó."
+          stats={[
+            { label: 'Publicados', value: announcements.length, icon: 'megaphone' },
+            { label: 'Críticos', value: criticalCount, icon: 'bolt', tone: 'critical' },
+            { label: 'Confirmación global', value: ackRate, icon: 'check', tone: 'success' },
+          ]}
+        />
         <Announcements
           announcements={announcements}
           statuses={statuses}

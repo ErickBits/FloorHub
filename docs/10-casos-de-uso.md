@@ -1,4 +1,4 @@
-# Casos de Uso — FloorHub
+# Casos de Uso — Alza
 
 ## 1. Actores
 
@@ -46,6 +46,7 @@
 | CU-17 | Gestionar campañas | Administrador | Alta |
 | CU-18 | Gestionar equipos | Administrador | Alta |
 | CU-19 | Asignar supervisores | Administrador | Alta |
+| CU-20 | Conversar sobre la solicitud | Agente, Supervisor | Media |
 
 ## 4. Especificación de los casos principales
 
@@ -155,6 +156,27 @@
 
 - **3a.** Otro supervisor la tomó un instante antes: «Otro supervisor ya tomó esta solicitud».
 
+### CU-20 Conversar sobre la solicitud
+
+| Campo | Descripción |
+|---|---|
+| Actores | Agente dueño de la solicitud y supervisor que la tomó |
+| Precondición | La solicitud está «En atención» |
+| Postcondición | El mensaje queda guardado en orden y la otra persona lo ve al instante |
+
+**Flujo principal**
+
+1. El supervisor toma la solicitud (CU-11) y se abre la conversación para ambos.
+2. Uno de los dos escribe un mensaje (hasta 1000 caracteres) y pulsa «Enviar mensaje».
+3. El sistema verifica que la solicitud siga «En atención» y que quien escribe sea el agente dueño o el supervisor que la tomó.
+4. El sistema guarda el mensaje y lo envía en vivo (evento `help:replied`).
+5. La otra persona ve el mensaje y recibe un aviso.
+
+**Flujos alternativos**
+
+- **3a.** La solicitud ya se resolvió: «Solo puedes escribir mientras un supervisor atiende tu solicitud» (agente) o «Solo quien atiende la solicitud puede responderla» (supervisor).
+- **3b.** La solicitud no es suya ni de sus equipos: «Solicitud no encontrada».
+
 ### CU-13 Enviar recordatorios
 
 | Campo | Descripción |
@@ -220,5 +242,6 @@
 | CU-17 Gestionar campañas | RF-08 |
 | CU-18 Gestionar equipos | RF-09, RF-25 |
 | CU-19 Asignar supervisores | RF-10 |
+| CU-20 Conversar sobre la solicitud | RF-26 |
 
-La matriz completa, con requisitos, casos de uso y clases, está en la hoja «Trazabilidad» de [Matriz_de_requerimientos_FloorHub.xlsx](requerimientos/Matriz_de_requerimientos_FloorHub.xlsx).
+La matriz completa, con requisitos, casos de uso y clases, está en la hoja «Trazabilidad» de [Matriz_de_requerimientos_Alza.xlsx](requerimientos/Matriz_de_requerimientos_Alza.xlsx).

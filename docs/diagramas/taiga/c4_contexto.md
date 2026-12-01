@@ -1,12 +1,12 @@
 # Diagrama de contexto (C4 · nivel 1)
 
-**FloorHub y su entorno**
+**Alza y su entorno**
 
 Muestra el sistema como una caja negra: quién lo usa y con qué sistemas externos se relaciona.
 
 ## Personas
 
-| Actor | Qué hace con FloorHub |
+| Actor | Qué hace con Alza |
 |---|---|
 | 👤 Agente | Lee y confirma comunicados, levanta la mano |
 | 👤 Supervisor | Publica comunicados, ve la presencia, toma y resuelve solicitudes |
