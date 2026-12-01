@@ -21,7 +21,9 @@ COPY --from=deps /app/package.json ./package.json
 COPY packages/shared ./packages/shared
 COPY ${WORKSPACE} ./${WORKSPACE}
 # Autoridad certificadora de RDS: permite verificar el certificado de la base en AWS.
-ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/rds/global-bundle.pem
+# Sin --chmod: BuildKit también aplica ese modo a la carpeta que crea y el usuario node no podría entrar.
+ADD https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/rds/global-bundle.pem
+RUN chmod 755 /etc/ssl/rds && chmod 644 /etc/ssl/rds/global-bundle.pem
 WORKDIR /app/${WORKSPACE}
 USER node
 ENV PORT=3000
