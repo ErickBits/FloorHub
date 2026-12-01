@@ -1,4 +1,4 @@
-# Diagramas de Secuencia — FloorHub
+# Diagramas de Secuencia — Alza
 
 Los cinco flujos más importantes del sistema. Las fuentes en Mermaid están en [`diagramas/fuentes`](diagramas/fuentes) y se pueden editar y volver a renderizar.
 
@@ -43,7 +43,18 @@ Los cinco flujos más importantes del sistema. Las fuentes en Mermaid están en 
 - La API distingue «no existe o no es de tu equipo» (404) de «ya la tomó otro» (409).
 - La prueba PH-01 lanza 10 peticiones simultáneas: exactamente 1 gana y 9 reciben 409.
 
-## 5. Recordatorios y reconciliación
+## 5. Conversar sobre una solicitud (chat)
+
+![Secuencia de la conversación entre agente y supervisor](diagramas/sec_conversar.png)
+
+**Puntos clave**
+
+- El chat existe solo mientras la solicitud está «En atención»: participan el agente que la pidió y el supervisor que la tomó.
+- La verificación va dentro del mismo `INSERT … SELECT … WHERE status = 'in_progress' AND (agent_id | claimed_by) = usuario`: si no se cumple, no se guarda nada y la API responde 409 `cannot_reply`.
+- Cada mensaje emite `help:replied` a la sala de supervisores del equipo y a la del agente, así la otra parte lo ve en vivo sin recargar.
+- La conversación sigue hasta que el supervisor pulsa «Resolver»; desde ese momento el chat queda cerrado y de solo lectura.
+
+## 6. Recordatorios y reconciliación
 
 ![Secuencia de recordatorios](diagramas/sec_recordatorios.png)
 
@@ -53,7 +64,7 @@ Los cinco flujos más importantes del sistema. Las fuentes en Mermaid están en 
 - Cada notificación es un trabajo propio en la cola `notifications`, con 3 reintentos.
 - El reconciliador usa `jobId = reminder-{id}-{ronda}`: si el trabajo sigue en la cola, BullMQ ignora el duplicado; si Redis lo perdió, se vuelve a crear.
 
-## 6. Ciclo de vida de una solicitud de ayuda
+## 7. Ciclo de vida de una solicitud de ayuda
 
 ![Diagrama de estados de una solicitud](diagramas/estados_solicitud.png)
 
@@ -61,4 +72,5 @@ Los cinco flujos más importantes del sistema. Las fuentes en Mermaid están en 
 |---|---|---|---|
 | — → Pendiente | Agente | `help:created` | Supervisores del equipo y el agente |
 | Pendiente → En atención | Supervisor del equipo | `help:claimed` | Supervisores del equipo y el agente |
+| En atención → En atención (mensaje) | El agente o el supervisor que la tomó | `help:replied` | Supervisores del equipo y el agente |
 | En atención → Resuelta | El mismo supervisor | `help:resolved` | Supervisores del equipo y el agente |

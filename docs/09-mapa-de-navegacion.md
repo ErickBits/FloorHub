@@ -1,8 +1,8 @@
-# Mapa de Navegación — FloorHub
+# Mapa de Navegación — Alza
 
 ## 1. Diagrama general
 
-Después de iniciar sesión, cada rol entra a una vista distinta con su propio menú lateral. No hay páginas compartidas entre roles, salvo el inicio de sesión.
+Después de iniciar sesión, cada rol entra a una vista distinta. Sus **módulos** están en la barra superior y, si un módulo tiene varias páginas, un selector de **subpáginas** aparece debajo, en la franja índigo. No hay páginas compartidas entre roles, salvo el inicio de sesión.
 
 ![Mapa de navegación](diagramas/mapa_navegacion.png)
 
@@ -68,7 +68,7 @@ Al crear un equipo, la aplicación abre directamente su página de edición para
 | Admin | `#/equipos`, `#/equipos/nuevo` | Equipos | `POST /admin/teams` |
 | Admin | `#/equipos/{id}` | Editar equipo | `PATCH /admin/teams/{id}`, `PUT /admin/teams/{id}/supervisors` |
 
-La vista del supervisor carga la cola, la presencia y el directorio a la vez al conectar, para que los contadores del menú estén al día en cualquier página.
+La vista del supervisor carga la cola, la presencia y el directorio a la vez al conectar, para que los contadores de la barra superior estén al día en cualquier página.
 
 ## 4. Eventos en vivo por página
 
@@ -84,6 +84,7 @@ La vista del supervisor carga la cola, la presencia y el directorio a la vez al 
 
 - **Enrutado por hash.** Cambiar de página no recarga el documento ni requiere reglas en Nginx, y cada ventana conserva su página.
 - **Rutas desconocidas.** Si la ruta no existe para el rol, se abre la página por defecto: `#/comunicados` (agente), `#/cola` (supervisor) o `#/usuarios` (administrador).
-- **Una página por función.** Las tareas frecuentes quedan a un clic en el menú lateral, agrupado en secciones («Piso» y «Comunicados» para el supervisor; «Usuarios», «Campañas» y «Equipos» para el administrador).
+- **Una página por función, sin menú lateral.** Los módulos van en la barra superior («Comunicados» y «Levantar la mano» para el agente; «Piso» y «Comunicados» para el supervisor; «Usuarios», «Campañas» y «Equipos» para el administrador) y sus subpáginas, en el selector de la franja. Cualquier tarea queda a uno o dos clics.
 - **Sesión vencida.** Cualquier respuesta 401 devuelve al inicio de sesión desde cualquier página.
-- **Pantallas pequeñas.** Por debajo de 860 px, el menú lateral se vuelve horizontal.
+- **Pantallas pequeñas.** Por debajo de 760 px, la barra superior pasa a dos filas: logo y acciones arriba, módulos debajo (con desplazamiento horizontal si no caben).
+- **Tema.** El botón sol/luna de la barra cambia entre tema claro y oscuro en cualquier página, también en el inicio de sesión.

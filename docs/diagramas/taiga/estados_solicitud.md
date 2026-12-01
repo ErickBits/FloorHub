@@ -16,12 +16,13 @@
 |---|---|---|---|
 | (inicio) | pending | Levanta la mano; la prioridad la asigna el servidor | Agente |
 | pending | in_progress | Toma la solicitud (UPDATE atómico) | Supervisor del equipo |
+| in_progress | in_progress | Envía un mensaje en el chat | El agente o el supervisor que la tomó |
 | in_progress | resolved | Resuelve la solicitud | El mismo supervisor |
 | resolved | (fin) | — | — |
 
 ## Regla
 
-Un agente tiene como máximo una solicitud `pending` o `in_progress` (índice único parcial).
+Un agente tiene como máximo una solicitud `pending` o `in_progress` (índice único parcial). El chat solo admite mensajes en `in_progress`.
 
 ## Diagrama
 

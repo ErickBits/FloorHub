@@ -1,4 +1,4 @@
-# FloorHub: diseño (Fase 1)
+# Alza: diseño (Fase 1)
 
 Estado: **implementado**. Precios revisados el 2026-11-05, región `us-east-1`, sin impuestos.
 

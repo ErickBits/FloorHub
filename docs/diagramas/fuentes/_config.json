@@ -1,19 +1,22 @@
 {
   "theme": "base",
   "themeVariables": {
-    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontFamily": "Inter, Segoe UI, Noto Sans, Arial, sans-serif",
     "fontSize": "15px",
-    "primaryColor": "#E8EEFB",
-    "primaryBorderColor": "#3B6FDD",
-    "primaryTextColor": "#1D222B",
-    "secondaryColor": "#F3F5F8",
+    "primaryColor": "#EEF0FF",
+    "primaryBorderColor": "#4F46E5",
+    "primaryTextColor": "#12152B",
+    "secondaryColor": "#F7F8FC",
     "tertiaryColor": "#FFFFFF",
-    "lineColor": "#2A313C",
-    "clusterBkg": "#F7F8FA",
-    "clusterBorder": "#8C95A4",
-    "actorBkg": "#E8EEFB",
-    "actorBorder": "#3B6FDD",
-    "noteBkgColor": "#FFF6E0",
-    "noteBorderColor": "#E6B55A"
+    "lineColor": "#4A5070",
+    "clusterBkg": "#F7F8FC",
+    "clusterBorder": "#C8CDE0",
+    "actorBkg": "#EEF0FF",
+    "actorBorder": "#4F46E5",
+    "signalColor": "#363B5C",
+    "noteBkgColor": "#FFF7E8",
+    "noteBorderColor": "#D97706",
+    "labelBoxBkgColor": "#EEF0FF",
+    "labelBoxBorderColor": "#4F46E5"
   }
 }

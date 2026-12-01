@@ -94,8 +94,8 @@ LOG_LEVEL=info
 ### Paso 1: clonar el repositorio
 
 ```bash
-git clone <url-del-repositorio> FloorHub
-cd FloorHub
+git clone <url-del-repositorio> Alza
+cd Alza
 ```
 
 ### Paso 2: construir e iniciar
@@ -133,7 +133,7 @@ docker compose logs -f api      # uno solo
 | `make down` | Detiene y conserva los datos |
 | `make reset` | Detiene y **borra** los datos (vuelve al seed inicial) |
 | `make migrate` / `make seed` | Aplica migraciones o recarga el seed |
-| `make test` | Corre las 42 pruebas contra PostgreSQL y Redis reales |
+| `make test` | Corre las 50 pruebas contra PostgreSQL y Redis reales |
 | `make lint` | Revisa el estilo con ESLint |
 
 ## 5. Desarrollo sin contenedores para el frontend

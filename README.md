@@ -1,11 +1,16 @@
-# FloorHub
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/logo-horizontal-oscuro.svg">
+  <img src="docs/branding/logo-horizontal-claro.svg" alt="Alza" height="56">
+</picture>
+
+# Alza
 
 Plataforma interna para el piso de operaciones de un BPO. Resuelve dos problemas reales:
 
 1. **Los procesos cambian a diario y los agentes se enteran tarde.** Los comunicados llegan al instante y el supervisor ve en vivo quién confirmó y quién no.
 2. **Las solicitudes de ayuda se pierden en chats generales.** Una cola ordenada garantiza que cada solicitud tenga un único responsable.
 
-Proyecto final de universidad, diseñado para mantenerse por debajo de **30 USD** en AWS.
+Proyecto formativo del SENA, diseñado para mantenerse por debajo de **30 USD** en AWS.
 
 ## Arranque rápido
 
@@ -44,17 +49,19 @@ Retención y Soporte técnico pertenecen a la campaña *Telecomunicaciones Andin
 3. En **Comunicados publicados**, abre ese comunicado. Confirma como Santiago y mira cómo sube el porcentaje.
 4. Espera un minuto: Daniela recibe un recordatorio y Santiago no.
 5. Como Daniela, entra a **Levantar la mano** y pide ayuda. La solicitud aparece en la **Cola de ayuda** de Laura.
-6. Como Laura, tómala y resuélvela. Daniela lo ve en vivo, con sus tiempos de espera y atención.
+6. Como Laura, tómala y escríbele en la conversación: Daniela ve el mensaje al instante y responde. Luego resuélvela; Daniela ve sus tiempos de espera y atención.
 
-### Páginas por rol
+### Interfaz
 
-Cada función tiene su propia página en el menú lateral, y los selectores de campañas, equipos, supervisores y destinatarios tienen buscador.
+Los módulos de cada rol están en la **barra superior**, con contadores en vivo; debajo, una franja muestra las subpáginas, el título y los indicadores clave de la página. Hay **tema claro y oscuro** (botón sol/luna), los colores cumplen contraste WCAG AA y la interfaz se adapta al celular. Los selectores de campañas, equipos, supervisores y destinatarios tienen buscador.
 
-| Rol | Páginas |
+| Rol | Módulos › páginas |
 |---|---|
-| Administrador | Listado de usuarios · Agregar usuario · Editar usuario · Listado de campañas · Agregar campaña · Editar campaña · Listado de equipos · Agregar equipo · Editar equipo (supervisores incluidos) |
-| Supervisor | Cola de ayuda · Presencia · Nuevo comunicado · Comunicados publicados |
-| Agente | Comunicados · Levantar la mano |
+| Administrador | Usuarios › listado, agregar y editar · Campañas › listado, agregar y editar · Equipos › listado, agregar y editar (supervisores incluidos) |
+| Supervisor | Piso › Cola de ayuda (con chat) y Presencia · Comunicados › Nuevo comunicado (con vista previa) y Comunicados publicados |
+| Agente | Comunicados · Levantar la mano (con chat) |
+
+![Cola de ayuda del supervisor](docs/manual/capturas/20-supervisor-cola.png)
 
 ## Documentación
 
@@ -64,12 +71,12 @@ El índice completo, con 18 documentos y una guía de lectura según quién eres
 |---|---|
 | Especificación de requerimientos (IEEE 830) y matriz en Excel | [`docs/01-especificacion-requerimientos-ieee830.md`](docs/01-especificacion-requerimientos-ieee830.md), [`docs/requerimientos`](docs/requerimientos) |
 | Arquitectura (C4), base de datos, casos de uso, clases y secuencias | [`docs/02`](docs/02-arquitectura-software-c4-y-backend.md) a [`docs/12`](docs/12-diagramas-de-secuencia.md) y [`docs/diagramas`](docs/diagramas) |
-| Contrato de la API (OpenAPI 3.0) | [`docs/api/openapi_floorhub.yaml`](docs/api/openapi_floorhub.yaml) |
+| Contrato de la API (OpenAPI 3.0) | [`docs/api/openapi_alza.yaml`](docs/api/openapi_alza.yaml) |
 | Manuales de usuario por rol (Markdown, ODT y PDF) | [agente](docs/13-manual-de-usuario-agente.md), [supervisor](docs/13-manual-de-usuario-supervisor.md), [administrador](docs/13-manual-de-usuario-administrador.md), [`docs/manual`](docs/manual) |
 | Plan y reporte de pruebas (ISO 25010) | [`docs/14-plan-y-reporte-de-pruebas-iso25010.md`](docs/14-plan-y-reporte-de-pruebas-iso25010.md) |
 | Guion de la sustentación | [`docs/16-guion-demostracion-sustentacion.md`](docs/16-guion-demostracion-sustentacion.md) |
 | Diseño técnico, costos y guía por fases | [`docs/17-diseno-tecnico-y-costos.md`](docs/17-diseno-tecnico-y-costos.md), [`docs/18-guia-por-fases.md`](docs/18-guia-por-fases.md) |
-| Branding y presentación (LibreOffice Impress) | [`docs/branding`](docs/branding), [`docs/presentacion`](docs/presentacion) |
+| Guía de marca y presentación (LibreOffice Impress y PDF) | [`docs/branding`](docs/branding), [`docs/presentacion`](docs/presentacion) |
 
 ## Arquitectura
 

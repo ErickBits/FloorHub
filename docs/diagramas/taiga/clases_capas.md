@@ -9,9 +9,9 @@ El código usa módulos con funciones; aquí cada módulo se dibuja como una cla
 | Clase | Estereotipo | Operaciones |
 |---|---|---|
 | AnnouncementRoutes | router /api/announcements | POST /, GET /, GET /:id/status, POST /:id/ack |
-| HelpRequestRoutes | router /api/help-requests | POST /, GET /, POST /:id/claim, POST /:id/resolve |
+| HelpRequestRoutes | router /api/help-requests | POST /, GET /, POST /:id/claim, POST /:id/replies, POST /:id/resolve |
 | AnnouncementsService | service | publishAnnouncement, listForAgent, listForSupervisor, announcementStatus, acknowledgeAnnouncement |
-| HelpRequestsService | service | createRequest, listRequests, claimRequest, resolveRequest |
+| HelpRequestsService | service | createRequest, listRequests, claimRequest, replyToRequest, resolveRequest |
 | Context | shared | config, pool, redis, cache, emitter, queues, log, background() |
 | Scope | shared/scope.js | signToken, authenticateToken, getUserScope |
 | Cache | shared/cache.js | getOrSet, invalidate |

@@ -1,6 +1,6 @@
 # Diagrama de contenedores (C4 · nivel 2)
 
-**Procesos y almacenes de datos de FloorHub**
+**Procesos y almacenes de datos de Alza**
 
 ## Contenedores
 

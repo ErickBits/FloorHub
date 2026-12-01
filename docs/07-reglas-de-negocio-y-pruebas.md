@@ -2,7 +2,7 @@
 
 ## 1. Fundamentación del dominio
 
-FloorHub tiene dos núcleos de negocio:
+Alza tiene dos núcleos de negocio:
 
 1. **Comunicados con confirmación:** un supervisor publica, el sistema calcula la audiencia, entrega en vivo, registra quién confirmó y recuerda a quien no lo ha hecho.
 2. **Cola de ayuda:** un agente levanta la mano, el servidor asigna la prioridad, un único supervisor la toma y la resuelve, y el sistema mide los tiempos.

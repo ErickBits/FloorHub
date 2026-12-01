@@ -1,4 +1,4 @@
-# Glosario Técnico, Catálogo del Dominio y Fórmulas — FloorHub
+# Glosario Técnico, Catálogo del Dominio y Fórmulas — Alza
 
 ## 1. Glosario del piso de operaciones (BPO)
 
@@ -13,9 +13,10 @@
 | Comunicado | Aviso que el supervisor envía a sus agentes. |
 | Comunicado crítico | Aviso que exige confirmación y genera recordatorios hasta que se confirme. |
 | Confirmación | Registro de que un agente leyó un comunicado («Leí y entendí»). |
-| Levantar la mano | Pedir ayuda al supervisor desde FloorHub. |
+| Levantar la mano | Pedir ayuda al supervisor desde Alza. |
 | Cola de ayuda | Lista de solicitudes pendientes y en atención de los equipos de un supervisor. |
 | Tomar una solicitud | Asumir la responsabilidad de atenderla. |
+| Conversación de la solicitud | Mensajes entre el agente y el supervisor que tomó la solicitud, mientras está «En atención»; al resolverla queda como historial. |
 | Presencia | Indicador de si un agente está conectado en este momento. |
 | Tiempo de espera | Desde que se crea la solicitud hasta que un supervisor la toma. |
 | Tiempo de atención | Desde que se toma la solicitud hasta que se resuelve. |
@@ -52,6 +53,10 @@
 | Terraform | Herramienta de infraestructura como código. |
 | OIDC | Protocolo con el que GitHub Actions obtiene credenciales temporales de AWS sin guardar claves. |
 | CSP | *Content-Security-Policy*: cabecera que limita qué scripts y recursos puede cargar la página. |
+| Módulo y subpágina | Un módulo es una pestaña de la barra superior (por ejemplo «Piso»); sus subpáginas aparecen en el selector de la franja («Cola de ayuda», «Presencia»). |
+| Indicador | Tarjeta de la franja de cada página con un número clave (por ejemplo, solicitudes en espera). |
+| Tema claro y oscuro | Dos juegos de colores de la interfaz; el usuario elige con el botón sol/luna y el navegador recuerda la elección. |
+| WCAG AA | Nivel de accesibilidad que exige un contraste mínimo de 4,5:1 entre el texto y su fondo. |
 
 ## 3. Catálogo del dominio
 
@@ -94,6 +99,7 @@
 | Cuerpo de un comunicado | 1 a 5 000 caracteres |
 | Destinos por tipo en un comunicado | Hasta 500 |
 | Resumen de una solicitud | 1 a 500 caracteres |
+| Mensaje de la conversación | 1 a 1 000 caracteres |
 | Nombres de usuario, campaña y equipo | 1 a 120 caracteres |
 | Contraseña | 8 a 72 caracteres |
 | Cuerpo de una petición | 64 kB |
@@ -144,11 +150,11 @@ ORDER BY estado (pendiente, en atención, resuelta), prioridad DESC, created_at 
 
 ## 5. Normatividad y estándares de referencia
 
-| Norma o estándar | Aplicación en FloorHub |
+| Norma o estándar | Aplicación en Alza |
 |---|---|
 | IEEE 830 | Estructura de la especificación de requisitos ([01](01-especificacion-requerimientos-ieee830.md)) |
 | ISO/IEC 25010 | Modelo de calidad para los RNF y el plan de pruebas ([14](14-plan-y-reporte-de-pruebas-iso25010.md)) |
 | Ley 1581 de 2012 (Colombia) | Protección de datos personales de los usuarios ([05](05-politicas-seguridad-resiliencia-y-calidad.md)) |
 | OWASP API Security Top 10 (2023) | Matriz de mitigación de vulnerabilidades ([05](05-politicas-seguridad-resiliencia-y-calidad.md)) |
-| OpenAPI 3.0 | Contrato de la API ([api/openapi_floorhub.yaml](api/openapi_floorhub.yaml)) |
+| OpenAPI 3.0 | Contrato de la API ([api/openapi_alza.yaml](api/openapi_alza.yaml)) |
 | Modelo C4 | Diagramas de arquitectura ([02](02-arquitectura-software-c4-y-backend.md)) |

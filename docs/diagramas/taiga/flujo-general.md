@@ -4,7 +4,7 @@
 
 ## Pasos
 
-1. **Inicio.** El usuario abre FloorHub en el navegador.
+1. **Inicio.** El usuario abre Alza en el navegador.
 2. **¿Tiene una sesión activa en esta ventana?**
    - **Sí** → pasa directamente al paso 7.
    - **No** → continúa en el paso 3.

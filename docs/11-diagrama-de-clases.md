@@ -1,6 +1,6 @@
-# Diagrama de Clases — FloorHub
+# Diagrama de Clases — Alza
 
-FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases. Por eso hay dos diagramas:
+Alza está escrito en JavaScript con **módulos y funciones**, no con clases. Por eso hay dos diagramas:
 
 1. **Modelo de dominio:** las entidades del negocio, que corresponden a las tablas de PostgreSQL.
 2. **Arquitectura por capas:** los módulos del código, representados como clases con sus funciones públicas.
@@ -19,8 +19,9 @@ FloorHub está escrito en JavaScript con **módulos y funciones**, no con clases
 | `AnnouncementRecipient` | Agente alcanzado y sus recordatorios | `announcement_recipients` |
 | `AnnouncementAck` | Prueba de lectura | `announcement_acks` |
 | `HelpRequest` | Solicitud con su ciclo de estados y sus tiempos | `help_requests` |
+| `HelpRequestReply` | Mensaje de la conversación entre el agente y el supervisor que tomó la solicitud | `help_request_replies` |
 
-**Composición:** los destinos y los destinatarios no existen sin su comunicado (rombo relleno). **Métodos derivados:** `waitSeconds()` y `resolutionSeconds()` se calculan en la consulta SQL (`SELECT_REQUEST`), no se guardan.
+**Composición:** los destinos y los destinatarios no existen sin su comunicado, ni los mensajes sin su solicitud (rombo relleno). **Métodos derivados:** `waitSeconds()` y `resolutionSeconds()` se calculan en la consulta SQL (`SELECT_REQUEST`), no se guardan.
 
 ## 2. Arquitectura por capas
 

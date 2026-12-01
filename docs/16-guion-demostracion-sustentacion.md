@@ -4,12 +4,12 @@
 
 | Dato | Valor |
 |---|---|
-| Proyecto | FloorHub: comunicados con confirmación y cola de ayuda para el piso de un BPO |
+| Proyecto | Alza: comunicados con confirmación y cola de ayuda para el piso de un BPO |
 | Autor | Erick Santiago Tamayo Garcia |
 | Duración sugerida | 15 minutos de demo + 10 de preguntas |
 | Entorno | AWS (EKS) o, como respaldo, local con `make up` |
 | Navegador | Un navegador con 4 ventanas (cada una con su sesión) |
-| Presentación de apoyo | [presentacion/FloorHub.odp](presentacion/FloorHub.odp) |
+| Presentación de apoyo | [presentacion/Alza.odp](presentacion/Alza.odp) (también en [PDF](presentacion/Alza.pdf)) |
 
 ## 2. Lista de chequeo previa
 
@@ -32,6 +32,7 @@
 | 4 | `andres.morales@floorhub.com` | Administrador |
 
 - [ ] Verificar el indicador «● Disponible» en las ventanas 1, 2 y 3.
+- [ ] Elegir el tema (botón sol/luna): claro si el proyector es tenue, oscuro si la sala está a oscuras.
 - [ ] Tener una terminal abierta en el repositorio para la prueba de concurrencia y el reinicio de Redis.
 
 ## 3. Escenario 1: el problema y la presencia (2 min)
@@ -66,8 +67,9 @@ El trigger de `DELETE` actúa por fila, así que hazlo después de que alguien h
 2. La solicitud aparece en la **Cola de ayuda** de Laura con prioridad alta y el tiempo de espera corriendo.
 3. Daniela intenta pedir otra: «Ya tienes una solicitud activa».
 4. Laura pulsa **Tomar**: Daniela ve «En atención» con el nombre de Laura.
-5. Laura pulsa **Resolver**: la solicitud pasa a «Resueltas (24 h)» con los tiempos de espera y atención.
-6. **Concurrencia:** ejecutar la prueba de los 10 supervisores simultáneos:
+5. Laura escribe en **Mensaje para el agente** «¿Qué te pide exactamente?» y pulsa **Enviar mensaje**: Daniela lo ve al instante y responde desde su pantalla.
+6. Laura pulsa **Resolver**: la solicitud pasa a «Resueltas (24 h)» con los tiempos de espera y atención.
+7. **Concurrencia:** ejecutar la prueba de los 10 supervisores simultáneos:
 
 ```bash
 npx vitest run apps/api/test/helpRequests.test.js -t "dos supervisores"
@@ -96,8 +98,8 @@ Explicar: 10 peticiones al mismo tiempo, 1 gana y 9 reciben 409, gracias al `UPD
 
    ```bash
    npx vitest run
-   # Test Files  5 passed (5)
-   #      Tests  42 passed (42)
+   # Test Files  6 passed (6)
+   #      Tests  50 passed (50)
    ```
 
 ## 8. Banco de preguntas frecuentes del jurado
@@ -119,11 +121,11 @@ Explicar: 10 peticiones al mismo tiempo, 1 gana y 9 reciben 409, gracias al `UPD
 
 ## 9. Conclusión de la sustentación
 
-FloorHub resuelve dos problemas reales del piso de un BPO con garantías verificables:
+Alza resuelve dos problemas reales del piso de un BPO con garantías verificables:
 
 - **Comunicados:** entrega en vivo, confirmación auditable que nadie puede alterar y recordatorios que sobreviven a un reinicio de Redis.
 - **Cola de ayuda:** prioridad justa, un único responsable incluso con clics simultáneos y tiempos medidos.
-- **Calidad:** 42 pruebas automáticas contra servicios reales, CI en cada cambio y despliegue reproducible en Kubernetes por menos de 10 USD.
+- **Calidad:** 50 pruebas automáticas contra servicios reales, CI en cada cambio y despliegue reproducible en Kubernetes por menos de 10 USD.
 
 ## 10. Al terminar: destruir el mismo día
 

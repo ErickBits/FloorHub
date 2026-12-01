@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor AG as Agente
+    actor SU as Supervisor que la tomó
+    participant A as api
+    participant P as PostgreSQL
+    participant G as gateway
+    Note over AG,SU: La solicitud está «En atención» (in_progress)
+    loop hasta que el supervisor la resuelva
+        SU->>A: POST /help-requests/{id}/replies { body }
+        A->>P: INSERT INTO help_request_replies … SELECT … WHERE status='in_progress' AND claimed_by=$2
+        P-->>A: 1 fila
+        A-->>SU: 201 { request con la conversación }
+        A->>G: emit help:replied → team:{id}:supervisors y user:{agente}
+        G-->>AG: mensaje nuevo en vivo
+        AG->>A: POST /help-requests/{id}/replies { body }
+        A->>P: INSERT … WHERE status='in_progress' AND agent_id=$2
+        P-->>A: 1 fila
+        A-->>AG: 201 { request }
+        A->>G: emit help:replied
+        G-->>SU: respuesta en vivo
+    end
+    SU->>A: POST /help-requests/{id}/resolve
+    A->>P: UPDATE … SET status='resolved', resolved_at=now() WHERE status='in_progress' AND claimed_by=$2
+    A->>G: emit help:resolved
+    G-->>AG: «Resuelta», el chat se cierra
+    AG->>A: POST /help-requests/{id}/replies (después de resolver)
+    A->>P: INSERT … 0 filas
+    A-->>AG: 409 cannot_reply

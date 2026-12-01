@@ -1,8 +1,8 @@
 # Especificación de Requerimientos de Software (SRS) — Norma IEEE 830 y BDD
 
-**Proyecto:** FloorHub, plataforma interna para el piso de operaciones de un BPO
-**Versión del documento:** 1.0 · **Fecha:** 10/11/2026
-**Fuente de verdad:** el código del repositorio `FloorHub` (migración `db/migrations/001_initial_schema.sql`, rutas de `apps/api/src/routes` y pruebas de `apps/*/test`).
+**Proyecto:** Alza, plataforma interna para el piso de operaciones de un BPO
+**Versión del documento:** 1.1 · **Fecha:** 20/11/2026
+**Fuente de verdad:** el código del repositorio `Alza` (migraciones `db/migrations/001_initial_schema.sql` y `002_help_request_replies.sql`, rutas de `apps/api/src/routes` y pruebas de `apps/*/test`).
 
 ---
 
@@ -41,7 +41,8 @@ Las dos funciones necesitan tiempo real: un comunicado crítico no sirve si lleg
 | Inicio de sesión con correo y contraseña, sesión independiente por ventana | Registro abierto de usuarios: las cuentas las crea el administrador |
 | Gestión de usuarios, campañas, equipos y supervisores | Integración con la telefonía o el CRM del BPO |
 | Comunicados informativos y críticos con confirmación y recordatorios | Envío de correos o notificaciones push al celular |
-| Cola de ayuda: levantar la mano, tomar y resolver | Chat entre agente y supervisor |
+| Cola de ayuda: levantar la mano, tomar, conversar y resolver | Chat libre entre usuarios fuera de una solicitud de ayuda |
+| Interfaz con tema claro y oscuro, adaptable a celular | Aplicación móvil nativa |
 | Presencia en vivo de los agentes de un equipo | Reportes históricos y tableros de analítica |
 | Resumen diario (se escribe en los logs) | Firma criptográfica de la auditoría |
 | Despliegue local (Docker Compose, minikube) y en AWS (EKS), con HTTPS opcional por Let's Encrypt | Dominio propio para la demo pública |
@@ -79,6 +80,7 @@ Prioridad: **Alta** = imprescindible, **Media** = importante, **Baja** = deseabl
 | RF-23 | Historial reciente | Mostrar las solicitudes resueltas de las últimas 24 horas. | Agente, Supervisor | Baja | CU-06, CU-10 |
 | RF-24 | Presencia | Mostrar qué agentes de los equipos del supervisor están conectados. | Supervisor | Media | CU-09 |
 | RF-25 | Selectores con buscador | Permitir escribir para filtrar campañas, equipos, supervisores y destinatarios. | Todos | Media | CU-07, CU-15, CU-18 |
+| RF-26 | Conversación de la solicitud | Permitir que el agente y el supervisor que tomó la solicitud intercambien mensajes en vivo mientras está «En atención»; al resolverla, la conversación queda como historial. | Agente, Supervisor | Media | CU-20 |
 
 ---
 
@@ -99,18 +101,20 @@ Prioridad: **Alta** = imprescindible, **Media** = importante, **Baja** = deseabl
 | RNF-11 | Fiabilidad · Disponibilidad | El servicio soporta la caída de una réplica. | API y gateway con mínimo 2 réplicas y autoescalado hasta 3 al 70 % de CPU. |
 | RNF-12 | Fiabilidad · Tolerancia a fallos | Un reinicio de Redis no pierde recordatorios. | Reconciliador cada minuto desde PostgreSQL; al reconectar, el cliente recarga el estado. |
 | RNF-13 | Eficiencia de desempeño · Capacidad | Crecer agregando réplicas. | Servicios sin estado; Redis coordina las réplicas del gateway. |
-| RNF-14 | Usabilidad · Estética de la interfaz | Uso cómodo durante turnos largos. | Tema oscuro de bajo contraste, una página por función, textos en español. |
+| RNF-14 | Usabilidad · Estética de la interfaz | Uso cómodo durante turnos largos. | Tema claro y oscuro con contraste WCAG AA (≥ 4,5:1); módulos en la barra superior con indicadores en vivo; textos en español. |
 | RNF-15 | Usabilidad · Operabilidad | Encontrar registros entre cientos. | Buscadores sin distinción de tildes en listados y selectores. |
-| RNF-16 | Usabilidad · Accesibilidad | Uso con teclado y lectores de pantalla. | Selectores navegables con teclado, roles ARIA y estados con texto además del color. |
-| RNF-17 | Compatibilidad · Interoperabilidad | Funciona en distintos dispositivos. | Navegadores actuales; diseño adaptable con menú horizontal en pantallas pequeñas. |
+| RNF-16 | Usabilidad · Accesibilidad | Uso con teclado y lectores de pantalla. | Selectores navegables con teclado, roles ARIA, foco visible, estados con texto además del color y animaciones que se desactivan con «reducir movimiento». |
+| RNF-17 | Compatibilidad · Interoperabilidad | Funciona en distintos dispositivos. | Navegadores actuales; diseño adaptable: por debajo de 760 px la barra superior pasa a dos filas y el contenido a una columna. |
 | RNF-18 | Portabilidad · Instalabilidad | Mismo sistema en cualquier entorno. | Contenedores Docker: Docker Compose en local, minikube y Amazon EKS. |
-| RNF-19 | Mantenibilidad · Capacidad de prueba | Cambios seguros y verificables. | Monorepo, validación con zod, 42 pruebas automáticas y CI con lint, pruebas y build. |
+| RNF-19 | Mantenibilidad · Capacidad de prueba | Cambios seguros y verificables. | Monorepo, validación con zod, 50 pruebas automáticas y CI con lint, pruebas y build. |
 | RNF-20 | Mantenibilidad · Analizabilidad | Diagnosticar fallos rápidamente. | Logs JSON estructurados (pino) y endpoints `/health` y `/livez` en cada servicio. |
 | RNF-21 | Eficiencia de desempeño · Utilización de recursos | Operar con presupuesto reducido. | Infraestructura por debajo de 30 USD en AWS (estimado 8,16 USD), con alertas de presupuesto y `make destroy`. |
 
 ---
 
 ## 4. Historias de usuario con criterios de aceptación (formato BDD / Gherkin)
+
+Esta sección muestra las tres historias centrales del producto. El backlog completo, con 24 historias que cubren los 26 RF, está en [19-historias-de-usuario.md](19-historias-de-usuario.md), donde sus escenarios quedan repartidos así: la historia 1 en HU-13, HU-14 y HU-15; la historia 2 en HU-16, HU-18 y HU-21; y la historia 3 en HU-11.
 
 ### 4.1. Historia de usuario 1: comunicado crítico con recordatorios
 
@@ -163,6 +167,15 @@ Característica: Cola de ayuda con un único responsable
     Dado que Daniela tiene una solicitud "En atención"
     Cuando intenta levantar la mano otra vez
     Entonces el sistema responde "Ya tienes una solicitud activa"
+
+  Escenario: El agente y el supervisor conversan mientras se atiende
+    Dado que Laura tomó la solicitud de Daniela
+    Cuando Laura escribe "¿Qué descuento pide el cliente?"
+    Entonces Daniela ve el mensaje sin recargar la página
+    Y puede responder en la misma conversación
+    Cuando Laura resuelve la solicitud
+    Entonces la conversación queda como historial
+    Y un nuevo mensaje recibe "Solo puedes escribir mientras un supervisor atiende tu solicitud"
 ```
 
 ### 4.3. Historia de usuario 3: publicar solo dentro del alcance propio
@@ -202,6 +215,7 @@ Característica: Alcance del supervisor
 | RF-19 | `GET /api/help-requests` | `services/helpRequests.js` | índice `help_requests_queue_idx` | helpRequests: «ordena la cola por prioridad y antigüedad» |
 | RF-20 | `POST /api/help-requests/:id/claim` | `claimRequest` | `help_requests` | helpRequests: «dos supervisores nunca toman la misma solicitud» |
 | RF-21 | `POST /api/help-requests/:id/resolve` | `resolveRequest` | `help_requests` | helpRequests: «recorre pendiente, en atención y resuelta» |
+| RF-26 | `POST /api/help-requests/:id/replies`, `help:replied` | `replyToRequest` | `help_request_replies` | helpRequests: «el agente y quien tomó la solicitud conversan hasta que se resuelve» |
 | RF-22 | `help:claimed`, `help:resolved` | gateway, sala `user:{id}` | — | gateway: «un agente no recibe eventos de otro equipo» |
 | RF-24 | `GET /api/presence`, `presence:changed` | `services/presence.js`, gateway, `worker/sweepPresence` | `presence:team:{id}` (Redis) | gateway: presencia; worker: «expira la presencia» |
 | RF-02, RF-23, RF-25 | — | `apps/web` | — | Verificación manual (ver [14-plan-y-reporte-de-pruebas-iso25010.md](14-plan-y-reporte-de-pruebas-iso25010.md)) |

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alza · Guía de marca</title>
+<!--
+  Fuente de guia-de-marca.pdf y guia-de-marca.png. Para regenerarlos (desde docs/branding):
+    chromium --headless --no-pdf-header-footer --print-to-pdf=guia-de-marca.pdf fuentes/guia-de-marca.html
+  Requiere la fuente Inter instalada (https://rsms.me/inter, licencia OFL).
+-->
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --ink: #1f1712; --ink-2: #47392f; --muted: #6e5f54; --line: #e8dfd6; --bg: #f6f3ef;
+    --brand: #c2410c; --espresso: #3a1d13; --ember: #ea580c; --amber: #facc15;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; font-family: Inter, 'Segoe UI', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; padding: 16mm 18mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6mm; border-bottom: 1px solid var(--line); margin-bottom: 8mm; }
+  .head img { height: 9mm; }
+  .head span { font-size: 9pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  .kicker { font-size: 9pt; font-weight: 700; color: var(--brand); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 2mm; }
+  h1 { font-size: 26pt; letter-spacing: -0.03em; margin: 0 0 3mm; line-height: 1.1; }
+  h2 { font-size: 11pt; margin: 0 0 3mm; letter-spacing: -0.01em; }
+  p { font-size: 10pt; line-height: 1.55; color: var(--ink-2); margin: 0; }
+  .lead { font-size: 11pt; max-width: 165mm; margin-bottom: 8mm; }
+  .grid { display: grid; gap: 6mm; flex: 1; min-height: 0; }
+  .card { border: 1px solid var(--line); border-radius: 4mm; padding: 6mm; background: #fff; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Portada */
+  .cover { background:
+      radial-gradient(160mm 90mm at 92% -10%, rgb(251 191 36 / 30%), transparent 60%),
+      radial-gradient(140mm 90mm at 0% 115%, rgb(234 88 12 / 40%), transparent 60%),
+      linear-gradient(135deg, #24140f 0%, #3a1d13 55%, #4a2416 100%);
+    color: #fff; justify-content: space-between; padding: 22mm 24mm; }
+  .cover::before { content: ''; position: absolute; inset: 0; opacity: 0.6;
+    background-image: linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+    background-size: 10mm 10mm; }
+  .cover > * { position: relative; }
+  .cover img { height: 16mm; align-self: flex-start; }
+  .cover h1 { font-size: 48pt; margin-bottom: 5mm; }
+  .cover p { color: rgb(255 232 214 / 80%); font-size: 13pt; max-width: 150mm; }
+  .cover .meta { display: flex; gap: 10mm; font-size: 9pt; color: rgb(255 232 214 / 70%); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+  /* Logo */
+  .logo-stage { display: grid; place-items: center; border-radius: 3mm; height: 36mm; }
+  .logo-stage img { max-height: 20mm; max-width: 80%; }
+  .stage-light { background: #fff; border: 1px solid var(--line); }
+  .stage-soft { background: var(--bg); }
+  .stage-dark { background: #110c0a; }
+  .stage-hero { background: linear-gradient(135deg, #3a1d13, #4a2416); }
+  .caption { font-size: 8.5pt; color: var(--muted); margin-top: 2.5mm; }
+  .clear { position: relative; display: inline-block; flex: none; padding: 6mm; border: 1px dashed #fdba74; border-radius: 2mm; background: repeating-linear-gradient(45deg, #fdf0e7, #fdf0e7 2mm, #fff 2mm, #fff 4mm); }
+  .clear img { display: block; height: 12mm; background: #fff; }
+  .dont { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .dont div { height: 24mm; border-radius: 2.5mm; display: grid; place-items: center; background: var(--bg); position: relative; overflow: hidden; }
+  .dont div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), #e11d48 calc(50% - 1px), #e11d48 calc(50% + 1px), transparent calc(50% + 1px)); opacity: 0.85; }
+  .dont img { height: 10mm; }
+
+  /* Color */
+  .swatches { display: grid; gap: 3mm; }
+  .sw { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); }
+  .sw .chip { height: 20mm; padding: 3mm; display: flex; align-items: flex-end; font-size: 8pt; font-weight: 700; }
+  .sw .info { padding: 2.5mm 3mm; font-size: 8pt; line-height: 1.45; color: var(--ink-2); }
+  .sw .info b { display: block; color: var(--ink); font-size: 9pt; }
+  .gradient-bar { height: 14mm; border-radius: 3mm; background: linear-gradient(90deg, #f59e0b, #ea580c 55%, #b9381a); display: flex; justify-content: space-between; align-items: center; padding: 0 4mm; color: #fff; font-size: 8.5pt; font-weight: 700; }
+  .wheel { display: flex; gap: 6mm; align-items: center; }
+  .wheel svg { flex: none; }
+  .ratio { display: inline-block; padding: 0.6mm 2mm; border-radius: 99px; background: #ebfbf3; color: #047857; font-weight: 700; font-size: 7.5pt; }
+
+  /* Tipografía */
+  .type-sample { font-size: 64pt; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 2mm 0 4mm; }
+  .scale div { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding: 2.2mm 0; }
+  .scale span { font-size: 8pt; color: var(--muted); }
+  .icons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3mm; }
+  .icons div { aspect-ratio: 1; border-radius: 3mm; display: grid; place-items: center; background: #fdf0e7; color: #a3360c; }
+
+  /* Componentes */
+  .ui { border-radius: 4mm; padding: 6mm; display: flex; flex-direction: column; gap: 4mm; }
+  .ui-light { background: #f6f3ef; border: 1px solid var(--line); }
+  .ui-dark { background: #110c0a; color: #f4ece5; }
+  .row { display: flex; gap: 3mm; flex-wrap: wrap; align-items: center; }
+  .btn { font: inherit; font-size: 9pt; font-weight: 600; padding: 2.4mm 4.5mm; border-radius: 2.6mm; border: 1px solid; }
+  .ui-light .btn-p { background: #c2410c; border-color: #c2410c; color: #fff; box-shadow: 0 2mm 4mm -2mm rgb(194 65 12 / 60%); }
+  .ui-light .btn-s { background: #fff; border-color: #d4c6b8; color: #1f1712; }
+  .ui-dark .btn-p { background: #c4461a; border-color: #c4461a; color: #fff; }
+  .ui-dark .btn-s { background: #1a1310; border-color: #4a3a2f; color: #f4ece5; }
+  .badge { font-size: 7.5pt; font-weight: 700; padding: 0.6mm 2.4mm; border-radius: 99px; border: 1px solid; }
+  .ui-light .b-c { background: #fff1f3; color: #be123c; border-color: #fecdd6; }
+  .ui-light .b-w { background: #fdf9e4; color: #855009; border-color: #efdc95; }
+  .ui-light .b-s { background: #ebfbf3; color: #047857; border-color: #b3e8cf; }
+  .ui-light .b-i { background: #fdf0e7; color: #a3360c; border-color: #f6cdb2; }
+  .ui-dark .b-c { background: #2a1122; color: #fb7f95; border-color: #5c2038; }
+  .ui-dark .b-w { background: #231e08; color: #facc15; border-color: #554811; }
+  .ui-dark .b-s { background: #0b2520; color: #34d399; border-color: #165443; }
+  .ui-dark .b-i { background: #361a0f; color: #ffad80; border-color: #6a3019; }
+  .tile { border-radius: 3.5mm; padding: 4.5mm; position: relative; overflow: hidden; }
+  .ui-light .tile { background: #fff; border: 1px solid #e8dfd6; box-shadow: 0 1mm 4mm -1mm rgb(40 24 14 / 12%); }
+  .ui-dark .tile { background: #1a1310; border: 1px solid #332720; }
+  .tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.2mm; background: #e11d48; }
+  .tile h3 { font-size: 10pt; margin: 2mm 0 1mm; }
+  .tile p { font-size: 8.5pt; color: inherit; opacity: 0.75; }
+  .input { border-radius: 2.6mm; padding: 2.4mm 3.5mm; font-size: 9pt; border: 1px solid; }
+  .ui-light .input { background: #fff; border-color: #c2410c; box-shadow: 0 0 0 1mm rgb(194 65 12 / 18%); color: #1f1712; }
+  .ui-dark .input { background: #201814; border-color: #d65422; box-shadow: 0 0 0 1mm rgb(249 115 22 / 25%); }
+  .stat { display: flex; gap: 3mm; align-items: center; padding: 3.5mm; border-radius: 3mm; background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 14%); color: #fff; }
+  .stat i { width: 9mm; height: 9mm; border-radius: 2.4mm; display: grid; place-items: center; background: rgb(253 224 71 / 18%); color: #fde047; font-style: normal; font-weight: 800; }
+  .stat small { display: block; font-size: 6.5pt; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  .stat b { font-size: 13pt; }
+  .strip { border-radius: 3mm; padding: 4mm; background: linear-gradient(135deg, #3a1d13, #4a2416); display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+
+  /* Layout */
+  .wire { border-radius: 4mm; overflow: hidden; border: 1px solid var(--line); background: #f6f3ef; height: 100%; display: flex; flex-direction: column; }
+  .wire .bar { height: 11mm; background: #3a1d13; display: flex; align-items: center; gap: 6mm; padding: 0 6mm; color: #fff; font-size: 8pt; font-weight: 600; }
+  .wire .bar .tab-on { border-bottom: 0.8mm solid #fbbf24; padding: 3.6mm 0 2.8mm; }
+  .wire .bar .tab-off { opacity: 0.6; }
+  .wire .bar .sp { flex: 1; }
+  .wire .hero { background: linear-gradient(135deg, #3a1d13, #4a2416); padding: 5mm 6mm 14mm; color: #fff; display: flex; flex-direction: column; gap: 3mm; }
+  .wire .seg { align-self: flex-start; display: flex; gap: 1mm; padding: 1mm; border-radius: 2mm; background: rgb(0 0 0 / 20%); font-size: 7pt; }
+  .wire .seg span { padding: 1.2mm 3mm; border-radius: 1.5mm; }
+  .wire .seg .on { background: #fff; color: #3a1d13; font-weight: 700; }
+  .wire .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .wire .kpis div { height: 10mm; border-radius: 2mm; background: rgb(255 255 255 / 9%); border: 1px solid rgb(255 255 255 / 14%); }
+  .wire .body { margin: -9mm 6mm 6mm; display: grid; grid-template-columns: 1.6fr 1fr; gap: 4mm; flex: 1; }
+  .wire .body div { background: #fff; border: 1px solid #e8dfd6; border-radius: 3mm; box-shadow: 0 1mm 4mm -1mm rgb(40 24 14 / 12%); }
+  .label { font-size: 7pt; font-weight: 700; color: #a3360c; letter-spacing: 0.06em; text-transform: uppercase; }
+  ul.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3mm; }
+  ul.points li { font-size: 9.5pt; color: var(--ink-2); padding-left: 6mm; position: relative; line-height: 1.45; }
+  ul.points li::before { content: ''; position: absolute; left: 0; top: 1.6mm; width: 2.4mm; height: 2.4mm; border-radius: 0.8mm; background: linear-gradient(135deg, #fbbf24, #f97316); }
+  ul.points b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="page cover">
+  <img src="../logo-horizontal-oscuro.svg" alt="Alza">
+  <div>
+    <p class="kicker" style="color:#fdba74">Guía de marca · Versión 3.0</p>
+    <h1>El piso de operaciones,<br>conectado en tiempo real.</h1>
+    <p>Logo, color, tipografía, componentes y principios de interfaz de Alza para el tema claro y el tema oscuro.</p>
+  </div>
+  <div class="meta"><span>Diciembre 2026</span><span>Proyecto formativo · SENA</span></div>
+</section>
+
+<!-- 2. Logo -->
+<section class="page">
+  <div class="head"><img src="../logo-horizontal-claro.svg" alt=""><span>01 · Logo</span></div>
+  <p class="kicker">Identidad</p>
+  <h1>Un tigre que ruge: la «A» de Alza</h1>
+  <p class="lead">El isotipo es la cabeza de un tigre rugiendo sobre un mosaico espresso redondeado. Su boca abierta forma la «A» de Alza y la fila de dientes es el travesaño: la voz que se alza para pedir ayuda y la respuesta firme del equipo. El nombre usa Inter ExtraBold; la «A» toma el terracota de la marca.</p>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto;">
+    <div><div class="logo-stage stage-light"><img src="../logo-horizontal-claro.svg" alt=""></div><p class="caption">Horizontal · fondo claro</p></div>
+    <div><div class="logo-stage stage-dark"><img src="../logo-horizontal-oscuro.svg" alt=""></div><p class="caption">Horizontal · fondo oscuro</p></div>
+    <div><div class="logo-stage stage-hero"><img src="../logo-horizontal-oscuro.svg" alt=""></div><p class="caption">Sobre la franja espresso de la aplicación</p></div>
+    <div><div class="logo-stage stage-soft"><img src="../logo.svg" alt="" style="max-height:26mm"></div><p class="caption">Isotipo · favicon y avatar de la app</p></div>
+    <div class="card" style="grid-column: span 2; display:flex; gap:6mm; align-items:center;">
+      <span class="clear"><img src="../logo-horizontal-claro.svg" alt=""></span>
+      <div><h2>Área de protección</h2><p>Deja libre alrededor del logo al menos la mitad de la altura del isotipo. Tamaño mínimo: 24 px de alto en pantalla y 8 mm impreso; por debajo de 32 px la «A» de la boca deja de leerse, así que el isotipo se usa solo como icono.</p></div>
+    </div>
+    <div class="card" style="grid-column: span 2;">
+      <h2>Usos incorrectos</h2>
+      <div class="dont">
+        <div><img src="../logo-horizontal-claro.svg" alt="" style="transform: scaleX(1.5)"></div>
+        <div><img src="../logo-horizontal-claro.svg" alt="" style="filter: hue-rotate(140deg)"></div>
+        <div><img src="../logo-horizontal-claro.svg" alt="" style="transform: rotate(-12deg)"></div>
+        <div style="background:#c2410c"><img src="../logo-horizontal-claro.svg" alt=""></div>
+      </div>
+      <p class="caption">No deformar · no cambiar colores · no rotar · no usar la versión clara sobre fondos de color</p>
+    </div>
+  </div>
+  <div class="foot"><span>Alza · Guía de marca</span><span class="num">2</span></div>
+</section>
+
+<!-- 3. Color -->
+<section class="page">
+  <div class="head"><img src="../logo-horizontal-claro.svg" alt=""><span>02 · Color</span></div>
+  <p class="kicker">Teoría del color</p>
+  <h1>Marca cálida, estados inequívocos</h1>
+  <p class="lead">La paleta «Brasa» usa una armonía <b>análoga cálida</b> (ámbar, naranja y terracota, vecinos en el círculo cromático) sobre neutros de piedra y una franja espresso. Como la marca es cálida, los estados se separan por <b>tono y función</b>: crítico carmesí, atención ocre-amarillo (nunca naranja) y éxito esmeralda, el único color frío. Siempre van con icono y texto.</p>
+  <div class="grid" style="grid-template-columns: 1.15fr 1fr;">
+    <div style="display:flex; flex-direction:column; gap:4mm;">
+      <div class="gradient-bar"><span>#F59E0B</span><span>Degradado de marca</span><span>#B9381A</span></div>
+      <div class="swatches" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="sw"><div class="chip" style="background:#c2410c;color:#fff">Terracota</div><div class="info"><b>Primario</b>#C2410C · botones y enlaces</div></div>
+        <div class="sw"><div class="chip" style="background:#3a1d13;color:#fff">Espresso</div><div class="info"><b>Franja</b>#3A1D13 · barra superior</div></div>
+        <div class="sw"><div class="chip" style="background:#fbbf24;color:#1f1712">Ámbar</div><div class="info"><b>Acento</b>#FBBF24 · pestaña activa</div></div>
+        <div class="sw"><div class="chip" style="background:#86198f;color:#fff">Ciruela</div><div class="info"><b>Apoyo</b>#86198F · rol administrador</div></div>
+      </div>
+      <div class="swatches" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="sw"><div class="chip" style="background:#e11d48;color:#fff">Crítico</div><div class="info"><b>Carmesí</b>#E11D48 · texto #BE123C</div></div>
+        <div class="sw"><div class="chip" style="background:#eab308;color:#1f1703">Atención</div><div class="info"><b>Ocre</b>#EAB308 · texto #855009</div></div>
+        <div class="sw"><div class="chip" style="background:#059669;color:#fff">Éxito</div><div class="info"><b>Esmeralda</b>#059669 · texto #047857</div></div>
+        <div class="sw"><div class="chip" style="background:#fdf0e7;color:#a3360c">Información</div><div class="info"><b>Terracota suave</b>#FDF0E7 · texto #A3360C</div></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4mm;">
+      <div class="card wheel">
+        <svg width="34mm" height="34mm" viewBox="0 0 100 100">
+          <g transform="translate(50 50)">
+            <circle r="44" fill="none" stroke="#e8dfd6" stroke-width="12"/>
+            <path d="M10.6 -42.7 A44 44 0 0 1 29.4 -32.7" fill="none" stroke="url(#arc)" stroke-width="12" stroke-linecap="round"/>
+            <circle r="7" cx="-9.9" cy="-42.9" fill="#e11d48"/>
+            <circle r="7" cx="36.5" cy="-24.6" fill="#eab308"/>
+            <circle r="7" cx="15.0" cy="41.3" fill="#059669"/>
+          </g>
+          <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#b9381a"/><stop offset="0.5" stop-color="#ea580c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+        </svg>
+        <div><h2>Por qué funciona</h2><p>La marca ocupa un arco estrecho (≈15° a 40°). Carmesí y ocre quedan fuera de él, a cada lado, y el esmeralda está en el lado opuesto. Lo que pide acción se distingue de la marca por tono, por icono y por texto, nunca solo por color.</p></div>
+      </div>
+      <div class="swatches" style="grid-template-columns: 1fr 1fr;">
+        <div class="sw"><div class="chip" style="background:#f6f3ef;color:#1f1712;border-bottom:1px solid #e8dfd6">Tema claro</div><div class="info"><b>Fondo #F6F3EF · Tarjeta #FFFFFF</b>Texto #1F1712 <span class="ratio">17,7:1</span><br>Secundario #6E5F54 <span class="ratio">6,1:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:#110c0a;color:#f4ece5">Tema oscuro</div><div class="info"><b>Fondo #110C0A · Tarjeta #1A1310</b>Texto #F4ECE5 <span class="ratio">15,7:1</span><br>Secundario #A8988B <span class="ratio">6,6:1</span></div></div>
+      </div>
+      <p class="caption">Todos los pares de texto y fondo cumplen WCAG 2.1 AA (≥ 4,5:1) en ambos temas.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Alza · Guía de marca</span><span class="num">3</span></div>
+</section>
+
+<!-- 4. Tipografía e iconos -->
+<section class="page">
+  <div class="head"><img src="../logo-horizontal-claro.svg" alt=""><span>03 · Tipografía e iconos</span></div>
+  <div class="grid" style="grid-template-columns: 1.1fr 1fr;">
+    <div>
+      <p class="kicker">Tipografía</p>
+      <h1>Inter</h1>
+      <p>Sans serif diseñada para pantallas: números tabulares para contadores y tiempos, y lectura cómoda en turnos largos. Si no está instalada, la app usa Segoe UI o la fuente del sistema.</p>
+      <div class="type-sample">Aa 123</div>
+      <div class="scale">
+        <div><b style="font-size:20pt;letter-spacing:-0.02em">Título de página</b><span>26 px · Bold 700</span></div>
+        <div><b style="font-size:13pt">Título de tarjeta</b><span>16 px · SemiBold 650</span></div>
+        <div><span style="font-size:11pt;color:var(--ink)">Texto de lectura para mensajes y formularios</span><span>15 px · Regular 400</span></div>
+        <div><span style="font-size:8pt;font-weight:700;letter-spacing:0.08em;color:var(--muted)">INDICADOR · ETIQUETA</span><span>12 px · mayúsculas +5 %</span></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6mm;">
+      <div>
+        <p class="kicker">Iconografía</p>
+        <h2>Trazo de 1,8 px, esquinas redondeadas, cuadrícula de 24 px</h2>
+        <p style="margin-bottom:4mm">Un icono acompaña siempre a un texto: nunca reemplaza la etiqueta.</p>
+        <div class="icons">
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Zm12-3a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-1a1.5 1.5 0 0 1 3 0V12m0-6a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L4.6 16a1.6 1.6 0 0 1 2.4-2.1L8 15"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5L16 13h5M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2.5-8Z"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm10 9v-1.5a3.5 3.5 0 0 0-2.5-3.35M15 4.15a3.5 3.5 0 0 1 0 6.7"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg></div>
+          <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v4l3 2"/></svg></div>
+        </div>
+        <p class="caption">Comunicados · Levantar la mano · Cola · Usuarios · Equipos · Conversación · Tiempo de espera</p>
+      </div>
+      <div class="card">
+        <h2>Voz y tono</h2>
+        <ul class="points">
+          <li><b>Directo:</b> verbos de acción en botones («Tomar», «Leí y entendí», «Publicar comunicado»).</li>
+          <li><b>Cercano:</b> tuteo y frases cortas, en español.</li>
+          <li><b>Calmado:</b> los errores dicen qué pasó y qué hacer, sin culpar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Alza · Guía de marca</span><span class="num">4</span></div>
+</section>
+
+<!-- 5. Componentes -->
+<section class="page">
+  <div class="head"><img src="../logo-horizontal-claro.svg" alt=""><span>04 · Componentes</span></div>
+  <p class="kicker">Interfaz</p>
+  <h1>Los mismos componentes en ambos temas</h1>
+  <p class="lead">Cada color es una variable CSS (<code>styles.css</code>) con un valor para el tema claro y otro para el oscuro. El usuario cambia de tema con el botón sol/luna; la elección se recuerda y, la primera vez, se respeta la del sistema operativo.</p>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 0.8fr;">
+    <div class="ui ui-light">
+      <span class="label">Tema claro</span>
+      <div class="row"><span class="btn btn-p">Publicar comunicado</span><span class="btn btn-s">Cancelar</span></div>
+      <div class="row"><span class="badge b-c">Crítico</span><span class="badge b-w">Pendiente</span><span class="badge b-s">Resuelta</span><span class="badge b-i">Informativo</span></div>
+      <div class="input">Busca una campaña, equipo o agente…</div>
+      <div class="tile"><span class="badge b-c">Crítico</span><h3>Caída parcial del CRM</h3><p>Registren los casos en la plantilla de respaldo.</p></div>
+    </div>
+    <div class="ui ui-dark">
+      <span class="label" style="color:#ffad80">Tema oscuro</span>
+      <div class="row"><span class="btn btn-p">Publicar comunicado</span><span class="btn btn-s">Cancelar</span></div>
+      <div class="row"><span class="badge b-c">Crítico</span><span class="badge b-w">Pendiente</span><span class="badge b-s">Resuelta</span><span class="badge b-i">Informativo</span></div>
+      <div class="input">Busca una campaña, equipo o agente…</div>
+      <div class="tile"><span class="badge b-c">Crítico</span><h3>Caída parcial del CRM</h3><p>Registren los casos en la plantilla de respaldo.</p></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4mm;">
+      <div class="strip">
+        <div class="stat"><i>2</i><div><small>En espera</small><b>2</b></div></div>
+        <div class="stat"><i style="background:rgb(110 231 183/18%);color:#6ee7b7">✓</i><div><small>Resueltas</small><b>14</b></div></div>
+      </div>
+      <p class="caption" style="margin-top:-2mm">Indicadores sobre la franja espresso</p>
+      <div class="card">
+        <h2>Reglas</h2>
+        <ul class="points">
+          <li>Un solo botón primario por vista.</li>
+          <li>Borde izquierdo de color = prioridad o tipo.</li>
+          <li>Radio 10 px en controles, 14–18 px en tarjetas.</li>
+          <li>Foco visible: anillo terracota de 4 px.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Alza · Guía de marca</span><span class="num">5</span></div>
+</section>
+
+<!-- 6. Composición y movimiento -->
+<section class="page">
+  <div class="head"><img src="../logo-horizontal-claro.svg" alt=""><span>05 · Composición y movimiento</span></div>
+  <div class="grid" style="grid-template-columns: 1.35fr 1fr;">
+    <div class="wire">
+      <div class="bar"><span style="display:flex;align-items:center;gap:2mm"><img src="../logo.svg" alt="" style="height:6mm">Alza</span><span class="tab-on">Piso</span><span class="tab-off">Comunicados</span><span class="sp"></span><span class="tab-off">● Disponible</span></div>
+      <div class="hero">
+        <div class="seg"><span class="on">Cola de ayuda</span><span>Presencia</span></div>
+        <b style="font-size:13pt">Cola de ayuda</b>
+        <div class="kpis"><div></div><div></div><div></div><div></div></div>
+      </div>
+      <div class="body"><div></div><div></div></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:5mm;">
+      <div>
+        <p class="kicker">Composición</p>
+        <h1 style="font-size:20pt">Módulos arriba, contenido al centro</h1>
+        <ul class="points">
+          <li><b>Barra superior:</b> un módulo por pestaña, con contadores en vivo. Sin menú lateral vacío.</li>
+          <li><b>Franja espresso:</b> subpáginas, título e indicadores de la página.</li>
+          <li><b>Tarjetas superpuestas</b> a la franja; dos columnas (principal y apoyo) en pantallas anchas.</li>
+          <li><b>Espaciado</b> en múltiplos de 4 px: 24 px entre tarjetas, 14 px entre indicadores.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker">Movimiento</p>
+        <ul class="points">
+          <li>Entrada escalonada (10 px, 0,5 s) con curva de salida suave.</li>
+          <li>Pulso solo para lo que exige acción: críticos sin confirmar y conexión.</li>
+          <li>Se desactiva con «reducir movimiento» del sistema.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Alza · Guía de marca</span><span class="num">6</span></div>
+</section>
+
+</body>
+</html>

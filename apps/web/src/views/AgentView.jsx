@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { api } from '../api.js';
 import { HelpReplies, ReplyForm } from '../components/HelpReplies.jsx';
+import { Icon } from '../components/Icon.jsx';
 import { Elapsed } from '../components/Tick.jsx';
 import { ConnectionBadge, PageHeader, Shell } from '../components/Shell.jsx';
 import { formatDateTime, formatDuration, HELP_STATUS, HELP_TYPES } from '../format.js';
@@ -11,7 +12,7 @@ function AnnouncementCard({ announcement, onAcknowledge, reminded }) {
   const isCritical = announcement.priority === 'critical';
   const pendingAck = isCritical && !announcement.acknowledged_at;
   return (
-    <article className={`card announcement ${pendingAck ? 'announcement-pending' : ''} ${reminded ? 'announcement-reminded' : ''}`}>
+    <article className={`card announcement ${isCritical ? 'announcement-critical' : ''} ${pendingAck ? 'announcement-pending' : ''} ${reminded ? 'announcement-reminded' : ''}`}>
       <div className="row-between">
         <span className={`badge ${isCritical ? 'badge-critical' : 'badge-info'}`}>
           {isCritical ? 'Crítico' : 'Informativo'}
@@ -19,15 +20,17 @@ function AnnouncementCard({ announcement, onAcknowledge, reminded }) {
         <span className="muted small">{announcement.author_name} · {formatDateTime(announcement.published_at)}</span>
       </div>
       <h3>{announcement.title}</h3>
-      <p className="prewrap">{announcement.body}</p>
-      {reminded && pendingAck && <p className="warning small">Recordatorio: este comunicado sigue sin confirmar.</p>}
-      {announcement.acknowledged_at ? (
-        <p className="success small">Confirmado el {formatDateTime(announcement.acknowledged_at)}</p>
-      ) : (
-        <button type="button" className={`button ${isCritical ? 'button-primary' : ''}`} onClick={() => onAcknowledge(announcement.id)}>
-          Leí y entendí
-        </button>
-      )}
+      <p className="prewrap announcement-body">{announcement.body}</p>
+      {reminded && pendingAck && <p className="notice notice-warning small">Recordatorio: este comunicado sigue sin confirmar.</p>}
+      <div className="announcement-footer">
+        {announcement.acknowledged_at ? (
+          <p className="success small acknowledged"><Icon name="check" size={16} /> Confirmado el {formatDateTime(announcement.acknowledged_at)}</p>
+        ) : (
+          <button type="button" className={`button ${isCritical ? 'button-primary' : ''}`} onClick={() => onAcknowledge(announcement.id)}>
+            <Icon name="check" size={16} /> Leí y entendí
+          </button>
+        )}
+      </div>
     </article>
   );
 }
@@ -55,8 +58,9 @@ function HelpPanel({ requests, user, onCreate, onReply }) {
 
   const resolved = requests.filter((request) => request.status === 'resolved');
   return (
-    <>
-      <section className="card form-narrow">
+    <div className="split">
+      <section className="card">
+        <h2><Icon name={active ? 'chat' : 'hand'} /> {active ? 'Tu solicitud' : 'Nueva solicitud'}</h2>
         {active ? (
           <div className={`help-status help-status-${active.status}`}>
             <strong>{HELP_STATUS[active.status]}</strong>
@@ -92,20 +96,30 @@ function HelpPanel({ requests, user, onCreate, onReply }) {
           </form>
         )}
       </section>
-      {resolved.length > 0 && (
-        <section className="card form-narrow">
-          <h2>Resueltas recientemente</h2>
-          <ul className="plain-list small">
+      <aside className="card">
+        <h2><Icon name={resolved.length ? 'check' : 'bolt'} /> {resolved.length ? 'Resueltas recientemente' : 'Cómo funciona'}</h2>
+        {resolved.length === 0 ? (
+          <ol className="steps small">
+            <li><strong>Levanta la mano</strong><span className="muted">Elige el tipo de ayuda y resume qué pasa.</span></li>
+            <li><strong>Un supervisor la toma</strong><span className="muted">Las solicitudes se atienden por prioridad.</span></li>
+            <li><strong>Conversen aquí</strong><span className="muted">El chat sigue abierto hasta que se resuelva.</span></li>
+          </ol>
+        ) : (
+          <ul className="history">
             {resolved.map((request) => (
               <li key={request.id}>
-                {HELP_TYPES[request.type]} · espera {formatDuration(request.wait_seconds)} · atención {formatDuration(request.resolution_seconds)}
+                <div className="row-between">
+                  <strong className="small">{HELP_TYPES[request.type]}</strong>
+                  <span className="badge badge-success">Resuelta</span>
+                </div>
+                <span className="small muted">Espera {formatDuration(request.wait_seconds)} · atención {formatDuration(request.resolution_seconds)}</span>
                 <HelpReplies replies={request.replies} userId={user.id} />
               </li>
             ))}
           </ul>
-        </section>
-      )}
-    </>
+        )}
+      </aside>
+    </div>
   );
 }
 
@@ -187,16 +201,26 @@ export function AgentView({ user, notify, onLogout }) {
   const pendingCount = announcements.filter((item) => item.priority === 'critical' && !item.acknowledged_at).length;
   const activeRequest = requests.find((request) => request.status !== 'resolved');
   const pages = [
-    { id: 'comunicados', label: 'Comunicados', badge: pendingCount, badgeTone: 'badge-critical' },
-    { id: 'ayuda', label: 'Levantar la mano', badge: activeRequest ? HELP_STATUS[activeRequest.status] : null, badgeTone: 'badge-warning' },
+    { id: 'comunicados', label: 'Comunicados', icon: 'megaphone', badge: pendingCount, badgeTone: 'badge-critical' },
+    { id: 'ayuda', label: 'Levantar la mano', icon: 'hand', badge: activeRequest ? HELP_STATUS[activeRequest.status] : null, badgeTone: 'badge-warning' },
   ];
+  const acknowledgedCount = announcements.filter((item) => item.acknowledged_at).length;
+  const resolvedRequests = requests.filter((request) => request.status === 'resolved');
   const currentId = pages.some((page) => page.id === pageId) ? pageId : 'comunicados';
 
   return (
     <Shell user={user} onLogout={onLogout} pages={pages} currentId={currentId} status={<ConnectionBadge connected={connected} />}>
       {currentId === 'ayuda' ? (
         <>
-          <PageHeader title="Levantar la mano" description="Pide ayuda a tu supervisor. Las solicitudes se atienden por prioridad." />
+          <PageHeader
+            title="Levantar la mano"
+            description="Pide ayuda a tu supervisor. Las solicitudes se atienden por prioridad."
+            stats={[
+              { label: 'Estado actual', value: activeRequest ? HELP_STATUS[activeRequest.status] : 'Sin solicitud', icon: 'hand', tone: activeRequest ? 'warning' : undefined },
+              { label: 'Resueltas recientes', value: resolvedRequests.length, icon: 'check', tone: 'success' },
+              { label: 'Última espera', value: formatDuration(resolvedRequests[0]?.wait_seconds), icon: 'clock' },
+            ]}
+          />
           <HelpPanel requests={requests} user={user} onCreate={createRequest} onReply={reply} />
         </>
       ) : (
@@ -204,9 +228,14 @@ export function AgentView({ user, notify, onLogout }) {
           <PageHeader
             title="Comunicados"
             description={pendingCount > 0 ? `Tienes ${pendingCount} comunicado(s) crítico(s) por confirmar.` : 'Estás al día con los comunicados.'}
+            stats={[
+              { label: 'Críticos por confirmar', value: pendingCount, icon: 'bolt', tone: pendingCount > 0 ? 'critical' : undefined },
+              { label: 'Comunicados', value: announcements.length, icon: 'megaphone' },
+              { label: 'Confirmados', value: acknowledgedCount, icon: 'check', tone: 'success' },
+            ]}
           />
-          <section className="stack">
-            {loaded && announcements.length === 0 && <p className="muted card">Aún no tienes comunicados.</p>}
+          <section className="feed">
+            {loaded && announcements.length === 0 && <p className="muted card empty-state">Aún no tienes comunicados.</p>}
             {announcements.map((announcement) => (
               <AnnouncementCard key={announcement.id} announcement={announcement} onAcknowledge={acknowledge} reminded={reminded.has(announcement.id)} />
             ))}

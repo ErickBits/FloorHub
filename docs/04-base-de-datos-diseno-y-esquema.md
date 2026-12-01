@@ -1,6 +1,6 @@
 # Diseño, Estructura y Esquema de Base de Datos Relacional
 
-**Motor:** PostgreSQL 17 · **Migración:** `db/migrations/001_initial_schema.sql` · **Herramienta:** node-pg-migrate
+**Motor:** PostgreSQL 17 · **Migraciones:** `db/migrations/001_initial_schema.sql` y `002_help_request_replies.sql` · **Herramienta:** node-pg-migrate
 
 ## 1. Diseño arquitectónico de la base de datos
 
@@ -19,6 +19,8 @@
 ### 2.1. Diagrama del modelo relacional
 
 ![Modelo relacional](diagramas/modelo-relacional.png)
+
+Las tablas se agrupan en tres módulos, cada uno con su propio diagrama: [seguridad y administración](diagramas/mer-seguridad-administracion.png) (`campaigns`, `teams`, `users`, `team_supervisors`) y [operación](diagramas/mer-operacion.png) (comunicados: `announcements`, `announcement_targets`, `announcement_recipients`, `announcement_acks`; cola de ayuda: `help_requests`, `help_request_replies`).
 
 ### 2.2. Notación formal del esquema relacional
 
@@ -45,9 +47,9 @@ help_request_replies (id PK, help_request_id FK→help_requests, author_id FK→
 
 ### 2.3. Diagrama entidad-relación
 
-![Diagrama entidad-relación](diagramas/der.png)
+![Modelo entidad-relación en notación de Chen](diagramas/entidad-relacion.png)
 
-El modelo conceptual en notación de Chen está en [diagramas/entidad-relacion.png](diagramas/entidad-relacion.png) y el análisis de relaciones en [08-modelo-entidad-relacion.md](08-modelo-entidad-relacion.md).
+Es el modelo conceptual; las tablas físicas con sus llaves están en el modelo relacional de la sección 2.1 y el análisis de relaciones en [08-modelo-entidad-relacion.md](08-modelo-entidad-relacion.md).
 
 ## 3. Diccionario de datos
 

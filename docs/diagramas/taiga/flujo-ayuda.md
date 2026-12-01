@@ -1,8 +1,8 @@
 # Diagrama de flujo: solicitudes de ayuda
 
-**Levantar la mano, tomar y resolver**
+**Levantar la mano, tomar, conversar y resolver**
 
-Actores (carriles): **Agente**, **Sistema FloorHub** y **Supervisor**.
+Actores (carriles): **Agente**, **Sistema Alza** y **Supervisor**.
 
 ## Pasos
 
@@ -21,10 +21,16 @@ Actores (carriles): **Agente**, **Sistema FloorHub** y **Supervisor**.
 | 11 | Sistema | **¿Otro supervisor la tomó primero?** | Sí → 12 · No → 13 |
 | 12 | Supervisor | ❌ Ve el aviso «ya fue tomada» (409) | Sigue con la cola → 9 |
 | 13 | Sistema | Cambia a «En atención» y mide el tiempo de espera | 14 y 15 |
-| 14 | Agente | Ve en vivo qué supervisor lo atiende | — |
-| 15 | Supervisor | Atiende al agente y pulsa «Resolver» | 16 |
-| 16 | Sistema | Cambia a «Resuelta» y mide el tiempo de atención | 17 |
-| 17 | Agente | Ve su solicitud resuelta con los tiempos | Fin |
+| 14 | Agente | Ve quién lo atiende y se abre el chat | 16 |
+| 15 | Supervisor | Se abre el chat con el agente | 17 |
+| 16 | Agente | Escribe un mensaje o responde | 18 |
+| 17 | Supervisor | Escribe un mensaje o responde | 18 |
+| 18 | Sistema | 🗄️ Guarda el mensaje solo si está «En atención» y lo escribe el agente o quien la tomó | 19 |
+| 19 | Sistema | Entrega el mensaje en vivo a la otra parte (`help:replied`) | 16 (agente) y 20 (supervisor) |
+| 20 | Supervisor | **¿La consulta quedó resuelta?** | No → 17 · Sí → 21 |
+| 21 | Supervisor | Pulsa «Resolver» | 22 |
+| 22 | Sistema | Cambia a «Resuelta», cierra el chat y mide el tiempo de atención | 23 |
+| 23 | Agente | Ve su solicitud resuelta con los tiempos | Fin |
 
 ## Diagrama
 

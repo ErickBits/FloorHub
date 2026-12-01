@@ -2,7 +2,7 @@
 
 **Publicación, confirmación y recordatorios automáticos**
 
-Actores (carriles): **Supervisor**, **Sistema FloorHub** y **Agente**.
+Actores (carriles): **Supervisor**, **Sistema Alza** y **Agente**.
 
 ## Pasos
 

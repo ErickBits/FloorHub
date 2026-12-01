@@ -2,7 +2,7 @@
 
 ## 1. Visión general del backend
 
-FloorHub es un **monorepo de Node.js** (npm workspaces) con tres procesos de backend que comparten un paquete común. Cada proceso tiene su propia imagen de Docker y escala por separado.
+Alza es un **monorepo de Node.js** (npm workspaces) con tres procesos de backend que comparten un paquete común. Cada proceso tiene su propia imagen de Docker y escala por separado.
 
 | Proceso | Tecnología | Responsabilidad | Puerto / ruta |
 |---|---|---|---|
@@ -22,8 +22,21 @@ FloorHub es un **monorepo de Node.js** (npm workspaces) con tres procesos de bac
 
 ## 2. Estructura de capas y paquetes
 
+El sistema se organiza en cuatro capas. Cada una solo habla con la de al lado: el navegador nunca llega a la base de datos y la base nunca conoce la interfaz.
+
+![Arquitectura por capas](diagramas/arquitectura-capas.png)
+
+| Capa | Responsabilidad | Equivalente en MVC |
+|---|---|---|
+| 1 · Presentación | Vistas por rol en React; guarda el token de la ventana y escucha eventos en vivo | Vista |
+| 2 · Borde | Nginx sirve la SPA, enruta `/api` y `/socket.io` desde un solo origen y añade las cabeceras de seguridad | — |
+| 3 · Aplicación | `api` recibe las peticiones (rutas → servicios), `gateway` entrega eventos y `worker` ejecuta trabajos en segundo plano | Controlador y lógica de negocio |
+| 4 · Datos | PostgreSQL guarda la verdad y garantiza las reglas críticas; Redis guarda lo efímero y comunica a los servicios | Modelo |
+
+La estructura de carpetas que implementa esas capas:
+
 ```text
-FloorHub/
+Alza/
 ├── apps/
 │   ├── api/src/
 │   │   ├── app.js               # Composición de Express, /livez y /health
@@ -45,7 +58,7 @@ FloorHub/
 │   ├── queues.js                # Colas de BullMQ y jobId determinista
 │   └── realtime.js              # Nombres de eventos, salas y presencia
 ├── db/
-│   ├── migrations/001_initial_schema.sql
+│   ├── migrations/001_initial_schema.sql, 002_help_request_replies.sql
 │   └── src/                     # migrate.js, seed.js, cli.js
 └── deploy/                      # docker, k8s (Kustomize) y terraform
 ```
@@ -58,7 +71,7 @@ Las fuentes de todos los diagramas están en [`diagramas/fuentes`](diagramas/fue
 
 ### 3.1. Nivel 1: diagrama de contexto del sistema
 
-Muestra a FloorHub como una caja negra, sus tres tipos de usuario y los sistemas externos con los que se relaciona.
+Muestra a Alza como una caja negra, sus tres tipos de usuario y los sistemas externos con los que se relaciona.
 
 ![Diagrama de contexto C4](diagramas/c4_contexto.png)
 
@@ -115,7 +128,7 @@ api ──(COMMIT)──► emitter.to(sala).emit(evento) ──► Redis Pub/Su
 
 El backend no usa clases de servicio sino **módulos con funciones** que reciben un `context` (pool, Redis, caché, emisor, colas y logger). Los principios SOLID se aplican de esta forma:
 
-| Principio | Cómo se aplica en FloorHub | Ejemplo en el código |
+| Principio | Cómo se aplica en Alza | Ejemplo en el código |
 |---|---|---|
 | **S** — Responsabilidad única | Rutas validan y responden; servicios aplican reglas; middleware resuelve autenticación, límites y errores | `routes/helpRequests.js` solo valida con zod y llama a `services/helpRequests.js` |
 | **O** — Abierto/cerrado | Un rol nuevo o un tipo de ayuda nuevo se agrega en tablas de configuración, sin tocar la lógica | `PRIORITY_BY_TYPE`, `VIEWS` en `App.jsx`, `PG_ERRORS` en `middleware/errors.js` |
@@ -125,7 +138,7 @@ El backend no usa clases de servicio sino **módulos con funciones** que reciben
 
 ## 5. Consistencia transaccional y trabajos asíncronos
 
-FloorHub no necesita un patrón Saga porque cada operación de negocio vive en **una sola base de datos** y cabe en una transacción. La consistencia se logra así:
+Alza no necesita un patrón Saga porque cada operación de negocio vive en **una sola base de datos** y cabe en una transacción. La consistencia se logra así:
 
 | Problema | Solución | Dónde |
 |---|---|---|
@@ -149,7 +162,7 @@ Los trabajos se reintentan 3 veces con espera exponencial (2 s, 4 s, 8 s).
 
 ## 6. Catálogo de endpoints de la API REST
 
-Todas las rutas, salvo `login`, `/health` y `/livez`, exigen la cabecera `Authorization: Bearer <token>`. El contrato completo está en [api/openapi_floorhub.yaml](api/openapi_floorhub.yaml).
+Todas las rutas, salvo `login`, `/health` y `/livez`, exigen la cabecera `Authorization: Bearer <token>`. El contrato completo está en [api/openapi_alza.yaml](api/openapi_alza.yaml).
 
 | Método | Ruta | Rol | Descripción | Respuestas principales |
 |---|---|---|---|---|

@@ -11,7 +11,7 @@ export default [
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },
   {
-    files: ['apps/web/src/**/*.{js,jsx}'],
+    files: ['apps/web/{src,public}/**/*.{js,jsx}'],
     plugins: { react },
     languageOptions: {
       globals: { ...globals.browser },

@@ -14,7 +14,7 @@ Recorrido de una petición: `app.js` → `authenticate` → `requireRole` → ru
 | middleware/errors | Traduce errores de zod, AppError y PostgreSQL a JSON |
 | routes/ | auth, admin, announcements, helpRequests, directory y presence |
 | services/announcements | Publicar, listar, estado y confirmar |
-| services/helpRequests | Crear, listar, tomar y resolver |
+| services/helpRequests | Crear, listar, tomar, conversar y resolver |
 | services/auth | Login con bcrypt y emisión del JWT |
 | services/campaigns, teams, users | Administración: crear, listar y editar; asignar supervisores |
 | services/directory, presence | Destinos posibles de un comunicado y agentes conectados |

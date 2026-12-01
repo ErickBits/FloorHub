@@ -1,4 +1,4 @@
-# FloorHub: guía por fases
+# Alza: guía por fases
 
 Qué se construyó en cada fase, cómo probarlo y qué vale la pena aprender.
 

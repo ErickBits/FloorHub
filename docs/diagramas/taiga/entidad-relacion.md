@@ -1,6 +1,6 @@
 # Diagrama entidad-relación
 
-**Modelo conceptual · notación de Chen**
+**Modelo conceptual · notación de Chen · 6 entidades**
 
 ## Entidades y atributos
 
@@ -13,6 +13,7 @@ Los atributos en **negrita** son el identificador único.
 | USUARIO | **id_usuario**, correo, nombre completo, rol, contraseña (hash), activo |
 | COMUNICADO | **id_comunicado**, título, mensaje, prioridad, recordar cada (min), fecha publicación |
 | SOLICITUD DE AYUDA | **id_solicitud**, tipo, prioridad, resumen, estado, creada / tomada / resuelta |
+| MENSAJE | **id_mensaje**, texto, fecha |
 
 ## Relaciones
 
@@ -28,6 +29,8 @@ Los atributos en **negrita** son el identificador único.
 | pertenece a | EQUIPO – SOLICITUD DE AYUDA | 1 : N | — | |
 | crea | USUARIO – SOLICITUD DE AYUDA | 1 : N | — | El agente |
 | atiende | USUARIO – SOLICITUD DE AYUDA | 1 : N | — | El supervisor |
+| contiene | SOLICITUD DE AYUDA – MENSAJE | 1 : N | — | Conversación mientras está «En atención» |
+| escribe | USUARIO – MENSAJE | 1 : N | — | El agente dueño o el supervisor que la tomó |
 
 ## Convenciones
 

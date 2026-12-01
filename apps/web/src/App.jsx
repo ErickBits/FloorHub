@@ -29,7 +29,7 @@ export function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="center-screen">Cargando…</div>;
+  if (loading) return <div className="center-screen"><span className="spinner" aria-label="Cargando…" /></div>;
 
   const View = user && VIEWS[user.role];
   return (

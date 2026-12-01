@@ -1,8 +1,8 @@
-# Plan Maestro y Reporte de Pruebas de Software (ISO/IEC 25010) — FloorHub
+# Plan Maestro y Reporte de Pruebas de Software (ISO/IEC 25010) — Alza
 
 ## 1. Estrategia de aseguramiento de calidad y alcance
 
-**Objetivo.** Demostrar que FloorHub cumple sus 25 requisitos funcionales y los no funcionales verificables, con énfasis en lo que no se puede comprobar a simple vista: concurrencia, auditoría, autorización y recuperación ante fallos.
+**Objetivo.** Demostrar que Alza cumple sus 26 requisitos funcionales y los no funcionales verificables, con énfasis en lo que no se puede comprobar a simple vista: concurrencia, auditoría, autorización y recuperación ante fallos.
 
 **Principio de la estrategia: probar contra servicios reales.** Las pruebas automáticas usan PostgreSQL 17 y Redis 8 reales en Docker, no simulaciones. Un mock no habría detectado un error de bloqueo de filas, un trigger mal escrito ni un evento que no cruza entre réplicas.
 
@@ -14,7 +14,7 @@
 | Seguridad | Confidencialidad, integridad, no repudio, autenticidad | Pruebas de autorización, rate limiting, inyección SQL y auditoría |
 | Fiabilidad | Tolerancia a fallos y recuperabilidad | Pruebas de Redis caído, reconciliador y presencia expirada |
 | Eficiencia de desempeño | Comportamiento temporal | Tiempo de la suite y prueba de 10 peticiones simultáneas |
-| Usabilidad | Operabilidad y accesibilidad | Casos manuales con teclado y en pantalla pequeña |
+| Usabilidad | Operabilidad, accesibilidad y estética | Casos manuales con teclado, en pantalla pequeña y en ambos temas |
 | Compatibilidad | Interoperabilidad | Casos manuales en varios navegadores |
 | Mantenibilidad | Capacidad de prueba | CI en cada Pull Request: lint, pruebas y build |
 | Portabilidad | Instalabilidad | `make up` en limpio, minikube y EKS |
@@ -59,12 +59,12 @@ El detalle caso por caso (ID, resultado esperado y estado) está en [07-reglas-d
 
 | Dato | Valor |
 |---|---|
-| Fecha | 13/11/2026 |
+| Fecha | 20/11/2026 |
 | Comando | `npx vitest run --reporter=verbose` |
 | Entorno | PostgreSQL 17-alpine y Redis 8-alpine en Docker, Node.js 26 |
 | Archivos | 6 de 6 aprobados |
 | Casos | **50 de 50 aprobados (100 %)** |
-| Duración | 5,07 s |
+| Duración | 5,64 s |
 | Lint | `npx eslint .` sin errores ni advertencias |
 
 | Característica ISO 25010 | Casos automáticos | Aprobados |
@@ -106,10 +106,12 @@ Cubren lo que las pruebas automáticas no alcanzan: la interfaz, la usabilidad y
 | PM-09 | RF-07, RF-25 | Buscadores | Buscar «munoz» en usuarios | Encuentra a Valentina Muñoz | ☐ |
 | PM-10 | RNF-12 | Reinicio de Redis | Publicar un crítico y ejecutar `docker compose restart redis` | El recordatorio llega igual | ☐ |
 | PM-11 | RNF-16 | Teclado | Publicar un comunicado usando solo el teclado | Se completa con ↑ ↓, Enter y Tab | ☐ |
-| PM-12 | RNF-17 | Pantalla pequeña | Abrir en 375 px de ancho | El menú pasa a horizontal y todo se puede usar | ☐ |
+| PM-12 | RNF-17 | Pantalla pequeña | Abrir en 375 px de ancho | La barra superior pasa a dos filas, el contenido a una columna y todo se puede usar | ☐ |
 | PM-13 | RNF-17 | Navegadores | Repetir PM-03 en Chrome, Firefox y Edge | Mismo comportamiento | ☐ |
 | PM-14 | RNF-18 | Instalación limpia | `make reset && make up` | Todo `healthy` y login correcto | ☐ |
 | PM-15 | RNF-11 | Caída de una réplica | En minikube, borrar un pod del gateway | Los clientes reconectan solos | ☐ |
+| PM-16 | RNF-14 | Tema claro y oscuro | Pulsar el botón sol/luna y recargar | Cambia todo el sistema de tema, el texto se lee bien y la elección se conserva | ☐ |
+| PM-17 | RF-26 | Conversación en vivo | Laura toma la solicitud de Daniela y le escribe | Daniela ve el mensaje sin recargar y puede responder; tras resolver ya no se puede escribir | ☐ |
 
 ## 8. Matriz de trazabilidad: requisitos y pruebas
 
@@ -135,5 +137,6 @@ Cubren lo que las pruebas automáticas no alcanzan: la interfaz, la usabilidad y
 | RF-23 | — | PM-07 |
 | RF-24 | PG-04, PG-05, PW-06 | PM-08 |
 | RF-25 | — | PM-09 |
+| RF-26 | PH-11 | PM-17 |
 
 **Brechas conocidas:** las rutas de campañas y equipos no tienen pruebas propias (solo la de bloqueo por rol, PA-05), y RF-02, RF-03, RF-07, RF-22, RF-23 y RF-25 dependen de la verificación manual.
